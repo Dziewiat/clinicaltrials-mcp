@@ -18,3 +18,5 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+Tests run offline on recorded API responses. `npm run fixtures:record` refreshes them from the live API.
