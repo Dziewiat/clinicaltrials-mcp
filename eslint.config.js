@@ -11,6 +11,10 @@ export default defineConfig(
     languageOptions: { parserOptions: { projectService: true } },
   },
   {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: { AbortSignal: 'readonly', Response: 'readonly', URL: 'readonly' } },
+  },
+  {
     // stdout carries the MCP protocol on the stdio transport, so stray logging breaks clients.
     files: ['src/**/*.ts'],
     rules: { 'no-console': ['error', { allow: ['error'] }] },

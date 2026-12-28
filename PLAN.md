@@ -31,7 +31,7 @@ schemas were advertised with `additionalProperties: false`.
 | Search text is a query language. `breast cancer OR AREA[Phase]PHASE3` returned 66,000 studies against 17,134 for `breast cancer`; `asthma (severe` is a 400. | Model text is never passed raw (section 3). |
 | Filtering on age drops trials that state **no age limit**. For asthma at age 70: 1,057 trials the naive way, 2,664 when missing limits are included. | The age filter must treat a missing limit as "no limit". |
 | `filter.ids` fetches several trials in one call but **silently omits unknown IDs**. | `compare_trials` reports missing IDs explicitly. |
-| Old IDs redirect (301) to the current one; `filter.ids` resolves them too. | Return the current ID and say which ID was requested. |
+| Old IDs redirect (301) to the current one, and the redirect **drops the field list**, so it returns the whole record. `filter.ids` resolves old IDs and keeps the list. | Look up single trials with `filter.ids` as well, and refuse redirects. Return the current ID and say which ID was requested. |
 | Median study is about 10 KB, 99th percentile about 150 KB. NCT04368728 is **2.2 MB**, or 5 KB when only eligibility is requested. One study lists 3,510 sites. | Always request specific fields; never return a raw record. |
 | Longest eligibility text is 20,303 characters. | Page long text; never cut it silently. |
 | No rate-limit headers, and 12 quick sequential calls all succeeded. | See below. |
@@ -128,7 +128,7 @@ evals/         questions, corpus, injection cases, graders, results
 | Retries | At most 2, only for network errors, 429, 502, 503, 504. Backoff with jitter; obeys `Retry-After` within the 20 s limit. Never for 400 or 404. |
 | Cache | In memory, 1 hour, limited by entries and bytes. Identical concurrent requests share one call. Errors are not cached. |
 | Rate limit | Token bucket, 40 requests/minute with a burst of 5, one per process. If the wait would pass the deadline, return a "busy" error. |
-| Query safety | Text fields: remove `( ) [ ] "` and lowercase the operator words. Everything else is an enum, number, date or ID we build into the query ourselves. Tested: this stops operators, but `or`/`not` then count as ordinary search words, so descriptions tell the model to use one concept per field. |
+| Query safety | Text fields: remove `( ) [ ] " \` and lowercase the operator words. Everything else is an enum, number, date or ID we build into the query ourselves. Tested: this stops operators, but `or`/`not` then count as ordinary search words, so descriptions tell the model to use one concept per field. |
 | Upstream data | Parsed leniently (unknown fields ignored, most fields optional), then mapped to our strict output. |
 | Text hygiene | Remove control, zero-width and bidirectional characters and HTML comments; cap lengths and mark every cut. |
 | HTTP | `127.0.0.1` only, Host and Origin checks, no auth. Not meant for public hosting in v1. |
