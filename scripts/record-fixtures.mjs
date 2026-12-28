@@ -2,11 +2,26 @@
 // Run by hand with `npm run fixtures:record`; it needs network access.
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import process from 'node:process';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { createMcpHandler } from '@modelcontextprotocol/server';
 import { CtGovSource } from '../dist/ctgov/source.js';
+import { createServer } from '../dist/server/create-server.js';
 
 const OUT = new URL('../test/fixtures/ctgov/', import.meta.url);
 const signal = AbortSignal.timeout(60_000);
 const source = new CtGovSource();
+const handler = createMcpHandler(() => createServer(source));
+const client = new Client({ name: 'fixture-recorder', version: '1.0.0' }, { versionNegotiation: { mode: 'auto' } });
+await client.connect(
+  new StreamableHTTPClientTransport(new URL('http://recorder.local/mcp'), {
+    fetch: (url, init) => handler.fetch(new Request(url, init)),
+  }),
+);
+const tool = async (name, args) => {
+  const result = await client.callTool({ name, arguments: args });
+  if (result.isError) throw new Error(`${name}: ${JSON.stringify(result.content)}`);
+  return result.structuredContent;
+};
 const recruitingInPoland = { condition: 'asthma', country: 'Poland', statuses: ['RECRUITING'] };
 
 const scenarios = {
@@ -20,6 +35,11 @@ const scenarios = {
   'study-not-found': () => source.getStudy('NCT99999999', ['overview'], signal).catch((error) => error),
   'studies-one-missing': () =>
     source.getStudies(['NCT04280705', 'NCT99999999', 'NCT04368728'], ['overview', 'eligibility', 'countries'], signal),
+  'tool-get-trial': () => tool('get_trial', { nct_id: 'NCT04280705' }),
+  'tool-get-trial-sites': () => tool('get_trial', { nct_id: 'NCT04280705', include: ['sites'] }),
+  'tool-get-eligibility': () => tool('get_eligibility', { nct_id: 'NCT04280705' }),
+  'tool-compare-trials': () =>
+    tool('compare_trials', { nct_ids: ['NCT04280705', 'NCT00000109', 'NCT99999999', 'NCT04368728'] }),
 };
 
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/;
@@ -40,3 +60,5 @@ for (const [name, run] of Object.entries(scenarios)) {
   results[name] = await run(results);
   process.stdout.write(`${name}: ${JSON.stringify(results[name]).length} chars\n`);
 }
+await client.close();
+await handler.close();
