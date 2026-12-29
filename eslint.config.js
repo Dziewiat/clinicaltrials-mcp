@@ -3,7 +3,7 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist', 'coverage']),
+  globalIgnores(['dist', 'dist-test', 'coverage']),
   js.configs.recommended,
   {
     files: ['**/*.ts'],
@@ -11,8 +11,8 @@ export default defineConfig(
     languageOptions: { parserOptions: { projectService: true } },
   },
   {
-    files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: { AbortSignal: 'readonly', Request: 'readonly', Response: 'readonly', URL: 'readonly' } },
+    files: ['**/*.mjs'],
+    languageOptions: { globals: { AbortSignal: 'readonly', console: 'readonly', Request: 'readonly', Response: 'readonly', URL: 'readonly' } },
   },
   {
     // stdout carries the MCP protocol on the stdio transport, so stray logging breaks clients.
