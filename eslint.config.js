@@ -12,7 +12,7 @@ export default defineConfig(
   },
   {
     files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: { AbortSignal: 'readonly', Response: 'readonly', URL: 'readonly' } },
+    languageOptions: { globals: { AbortSignal: 'readonly', Request: 'readonly', Response: 'readonly', URL: 'readonly' } },
   },
   {
     // stdout carries the MCP protocol on the stdio transport, so stray logging breaks clients.

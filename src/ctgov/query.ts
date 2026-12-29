@@ -1,18 +1,24 @@
 import { TrialsError } from './errors.js';
 
-export type StudyStatus =
-  | 'RECRUITING'
-  | 'NOT_YET_RECRUITING'
-  | 'ENROLLING_BY_INVITATION'
-  | 'ACTIVE_NOT_RECRUITING'
-  | 'COMPLETED'
-  | 'SUSPENDED'
-  | 'TERMINATED'
-  | 'WITHDRAWN'
-  | 'UNKNOWN';
-export type Phase = 'NA' | 'EARLY_PHASE1' | 'PHASE1' | 'PHASE2' | 'PHASE3' | 'PHASE4';
-export type StudyType = 'INTERVENTIONAL' | 'OBSERVATIONAL' | 'EXPANDED_ACCESS';
-export type SearchSort = 'relevance' | 'newest_start' | 'recently_updated';
+export const STUDY_STATUSES = [
+  'RECRUITING',
+  'NOT_YET_RECRUITING',
+  'ENROLLING_BY_INVITATION',
+  'ACTIVE_NOT_RECRUITING',
+  'COMPLETED',
+  'SUSPENDED',
+  'TERMINATED',
+  'WITHDRAWN',
+  'UNKNOWN',
+] as const;
+export const PHASES = ['NA', 'EARLY_PHASE1', 'PHASE1', 'PHASE2', 'PHASE3', 'PHASE4'] as const;
+export const STUDY_TYPES = ['INTERVENTIONAL', 'OBSERVATIONAL', 'EXPANDED_ACCESS'] as const;
+export const SEARCH_SORTS = ['relevance', 'newest_start', 'recently_updated'] as const;
+
+export type StudyStatus = (typeof STUDY_STATUSES)[number];
+export type Phase = (typeof PHASES)[number];
+export type StudyType = (typeof STUDY_TYPES)[number];
+export type SearchSort = (typeof SEARCH_SORTS)[number];
 
 export interface SearchQuery {
   condition?: string | undefined;

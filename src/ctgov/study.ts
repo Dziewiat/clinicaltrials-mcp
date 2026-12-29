@@ -117,6 +117,7 @@ export const STUDY_FIELDS = {
     'HasResults',
   ],
   arms: ['ArmGroup', 'Intervention'],
+  primary_outcomes: ['PrimaryOutcome'],
   outcomes: ['PrimaryOutcome', 'SecondaryOutcome'],
   eligibility: ['HealthyVolunteers', 'Sex', 'GenderBased', 'GenderDescription', 'MinimumAge', 'MaximumAge'],
   criteria: ['EligibilityCriteria'],

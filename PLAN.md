@@ -57,7 +57,7 @@ Zod objects. Every trial in every result has `nct_id` and `url`.
 
 - **`search_trials`** needs at least one search term or filter. It returns `total_count`,
   `next_cursor`, and for each trial: title, status, phases, conditions, interventions, sponsor,
-  enrolment, start date, countries (long lists are capped and the full count is given). When both a
+  enrolment, dates, and all site countries. When both a
   place and "recruiting" are given, both must hold for the **same site**.
 - **`get_trial`** returns the overview: summary, design, dates, sponsor, and `has_results`. Sites
   are off by default. Contact names, phones and emails are never returned. Posted results are not

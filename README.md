@@ -3,7 +3,15 @@
 An MCP server that lets an AI assistant search and compare clinical trials using the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) API.
 
-**Work in progress.** No tools are available yet. See [PLAN.md](PLAN.md) for the design and milestones.
+**Work in progress.** The tools below work, but there is no way to connect a client to them yet. See
+[PLAN.md](PLAN.md) for the design and milestones.
+
+| Tool | Question it answers |
+|---|---|
+| `search_trials` | Which trials match a condition, treatment, place, status, or patient age and sex? |
+| `get_trial` | What is this trial testing, how, and where? |
+| `get_eligibility` | Who can join this trial? |
+| `compare_trials` | How do these 2 to 5 trials differ? |
 
 This project is not medical advice and is not endorsed by the U.S. National Library of Medicine.
 
