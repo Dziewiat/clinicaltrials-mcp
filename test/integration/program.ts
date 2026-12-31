@@ -38,17 +38,23 @@ export class Output {
   }
 }
 
-/** Starts the program, and stops it when the test ends. */
+/** Starts the server program, answering registry requests from fixtures. */
 export function start(...args: string[]) {
-  const child = spawn(process.execPath, [...PROGRAM, ...args], { stdio: 'pipe' });
+  return startNode([...PROGRAM, ...args]);
+}
+
+/** Starts any Node program, and stops it when the test ends. */
+export function startNode(args: string[], env: NodeJS.ProcessEnv = process.env) {
+  const child = spawn(process.execPath, args, { stdio: 'pipe', env });
   onTestFinished(() => {
     child.kill('SIGKILL');
   });
   return { child, stdout: new Output(child.stdout), stderr: new Output(child.stderr), exit: exitCode(child) };
 }
 
+// `close` comes after the last output, unlike `exit`.
 function exitCode(child: ChildProcess): Promise<number | null> {
-  return new Promise((resolve) => child.once('exit', resolve));
+  return new Promise((resolve) => child.once('close', resolve));
 }
 
 /** Starts the HTTP server on a free port and returns its endpoint. */

@@ -3,7 +3,7 @@
 An MCP server that lets an AI assistant search and compare clinical trials using the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) API.
 
-**Work in progress.** The server works; the CLI client and evals are still to come. See
+**Work in progress.** The server and the CLI client work; the evals are still to come. See
 [PLAN.md](PLAN.md) for the design and milestones.
 
 | Tool | Question it answers |
@@ -38,8 +38,25 @@ node dist/main.js --http --port 3000   # http://127.0.0.1:3000/mcp
 There is no authentication, so it accepts connections from your own computer only. Do not put it on
 the internet.
 
+## Ask from the command line
+
+A small client in this repo shows what an MCP host does: it gives a Claude model the server's tools,
+runs the calls the model asks for, and repeats until there is an answer. It needs an
+[Anthropic API key](https://platform.claude.com/) in `ANTHROPIC_API_KEY`, and each question costs
+money. After the build step above:
+
+```sh
+npm run chat -- "Which phase 3 asthma trials are recruiting in Poland?"
+```
+
+It uses `claude-haiku-5-5` unless you pass `--model`, and makes at most 8 model calls per question
+(`--max-steps`). It exits with an error if the model does not finish. The answer goes to stdout and
+progress to stderr.
+
 ## Limitations
 
+- The command-line client has been tested only against a local stand-in for the Anthropic API, not
+  yet against the real one.
 - Clients that speak the 2025 MCP protocol over HTTP cannot stop a running request early. It ends
   after 20 seconds at most.
 
