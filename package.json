@@ -13,9 +13,11 @@
     "typecheck": "tsc",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
+    "chat": "node dist/cli/main.js",
     "fixtures:record": "npm run build && node scripts/record-fixtures.mjs"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@eslint/js": "^10.0.1",
     "@modelcontextprotocol/client": "^2.6.0",
     "@types/node": "^22.20.8",
@@ -33,6 +35,7 @@
     "clinicaltrials-mcp": "dist/main.js"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/cli"
   ]
 }
