@@ -3,7 +3,7 @@
 An MCP server that lets an AI assistant search and compare clinical trials using the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) API.
 
-**Work in progress.** The tools below work, but there is no way to connect a client to them yet. See
+**Work in progress.** The server works; the CLI client and evals are still to come. See
 [PLAN.md](PLAN.md) for the design and milestones.
 
 | Tool | Question it answers |
@@ -13,7 +13,39 @@ An MCP server that lets an AI assistant search and compare clinical trials using
 | `get_eligibility` | Who can join this trial? |
 | `compare_trials` | How do these 2 to 5 trials differ? |
 
-This project is not medical advice and is not endorsed by the U.S. National Library of Medicine.
+## Quickstart with Claude Code
+
+Needs Node 22.12 or later. The server runs on your own computer and needs no API key.
+
+```sh
+git clone https://github.com/Dziewiat/clinicaltrials-mcp.git
+cd clinicaltrials-mcp
+npm ci && npm run build
+claude mcp add --scope user clinicaltrials -- node "$PWD/dist/main.js"
+```
+
+Start `claude` and ask, for example: *Which phase 3 asthma trials are recruiting in Poland?*
+To undo it, run `claude mcp remove --scope user clinicaltrials`.
+
+Other clients need the same command: `node /full/path/to/clinicaltrials-mcp/dist/main.js`.
+
+### Over HTTP
+
+```sh
+node dist/main.js --http --port 3000   # http://127.0.0.1:3000/mcp
+```
+
+There is no authentication, so it accepts connections from your own computer only. Do not put it on
+the internet.
+
+## Limitations
+
+- Clients that speak the 2025 MCP protocol over HTTP cannot stop a running request early. It ends
+  after 20 seconds at most.
+
+## Data and disclaimer
+
+Courtesy of the U.S. National Library of Medicine. This project is not medical advice and is not endorsed by the U.S. National Library of Medicine.
 
 ## Development
 

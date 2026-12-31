@@ -124,7 +124,7 @@ evals/         questions, corpus, injection cases, graders, results
 
 | Concern | Decision |
 |---|---|
-| Timeout | 8 s per attempt, 20 s total including retries. Client cancellation aborts the request. |
+| Timeout | 8 s per attempt, 20 s total including retries. Client cancellation aborts the request (except for 2025-era clients over HTTP, which a server without sessions cannot match to a request). |
 | Retries | At most 2, only for network errors, 429, 502, 503, 504. Backoff with jitter; obeys `Retry-After` within the 20 s limit. Never for 400 or 404. |
 | Cache | In memory, 1 hour, limited by entries and bytes. Identical concurrent requests share one call. Errors are not cached. |
 | Rate limit | Token bucket, 40 requests/minute with a burst of 5, one per process. If the wait would pass the deadline, return a "busy" error. |
