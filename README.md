@@ -3,7 +3,8 @@
 An MCP server that lets an AI assistant search and compare clinical trials using the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) API.
 
-**Work in progress.** The server and the CLI client work; the evals are still to come. See
+**Work in progress.** The server, the CLI client and the eval runner work;
+there are no eval results yet. See
 [PLAN.md](PLAN.md) for the design and milestones.
 
 | Tool | Question it answers |
@@ -75,5 +76,7 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+[evals/README.md](evals/README.md) explains how to measure a model with this server.
 
 Tests run offline on recorded API responses. `npm run fixtures:record` refreshes them from the live API.

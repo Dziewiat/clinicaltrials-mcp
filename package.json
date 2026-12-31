@@ -14,6 +14,8 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "chat": "node dist/cli/main.js",
+    "evals": "node dist/evals/main.js",
+    "corpus:record": "npm run build && node scripts/record-corpus.mjs",
     "fixtures:record": "npm run build && node scripts/record-fixtures.mjs"
   },
   "devDependencies": {
@@ -36,6 +38,7 @@
   },
   "files": [
     "dist",
-    "!dist/cli"
+    "!dist/cli",
+    "!dist/evals"
   ]
 }
