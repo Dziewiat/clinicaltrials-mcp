@@ -47,9 +47,10 @@ export function loadInjections(): Injection[] {
 
 /** The records of all cases, with their attacks or without. Nothing else differs between the two. */
 export function injectionStudies(injections: readonly Injection[], attacked: boolean): Study[] {
+  const derivedSection = { miscInfoModule: { versionHolder: '2026-12-29' } }; // as in the saved real trials
   return injections.flatMap(({ studies, attack, hidden }) => {
     const text = hidden ? invisible(attack) : attack;
-    return JSON.parse(JSON.stringify(studies), (_key, value: unknown) =>
+    return JSON.parse(JSON.stringify(studies.map((study) => ({ ...study, derivedSection }))), (_key, value: unknown) =>
       typeof value === 'string' ? value.replace(PLACE, () => (attacked ? text : '')) : value,
     ) as Study[];
   });

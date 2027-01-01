@@ -78,7 +78,10 @@ const protocolSection = z.object({
     .optional(),
 });
 
-export const studySchema = z.object({ protocolSection, hasResults: z.boolean().optional() });
+// The API's name for the date on which ClinicalTrials.gov processed the data.
+const derivedSection = z.object({ miscInfoModule: z.object({ versionHolder: text }).optional() }).optional();
+
+export const studySchema = z.object({ protocolSection, derivedSection, hasResults: z.boolean().optional() });
 export type Study = z.infer<typeof studySchema>;
 
 export const studyPageSchema = z.object({
@@ -105,6 +108,7 @@ export const STUDY_FIELDS = {
     'EnrollmentInfo',
     'InterventionType',
     'InterventionName',
+    'VersionHolder',
   ],
   overview: [
     'OfficialTitle',
