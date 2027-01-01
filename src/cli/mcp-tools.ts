@@ -9,16 +9,17 @@ export interface McpTools extends Tools {
   close(): Promise<void>;
 }
 
-/** Connects to a running MCP server at `url`, or starts this project's own server over stdio. */
-export async function connectTools(url?: URL): Promise<McpTools> {
+/** The compiled server program of this project. */
+export const OWN_SERVER = fileURLToPath(new URL('../main.js', import.meta.url));
+
+/** Connects to a running MCP server at a URL, or starts a Node program that serves over stdio. */
+export async function connectTools(server: URL | string): Promise<McpTools> {
   const client = new Client({ name: 'clinicaltrials-cli', version: '0.0.0' }, { versionNegotiation: { mode: 'auto' } });
   // The SDK passes only basic variables such as PATH to the server, so it never sees the API key.
-  const transport = url
-    ? new StreamableHTTPClientTransport(url)
-    : new StdioClientTransport({
-        command: process.execPath,
-        args: [fileURLToPath(new URL('../main.js', import.meta.url))],
-      });
+  const transport =
+    server instanceof URL
+      ? new StreamableHTTPClientTransport(server)
+      : new StdioClientTransport({ command: process.execPath, args: [server] });
   await client.connect(transport);
   const { tools } = await client.listTools();
 

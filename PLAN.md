@@ -110,7 +110,7 @@ Zero results is a success, with a hint about which filter to loosen.
  MCP host ──HTTP───▶ http.ts ──┘                                    │
  CLI client ─(either)┘                              ┌───────────────┴──────────────┐
    │                                                ▼                              ▼
-   ▼                                          CtGovSource                   FixtureSource
+   ▼                                          CtGovSource                   FrozenSource
  LlmProvider (interface)              cache ▸ limiter ▸ retry ▸ fetch     (evals, frozen data)
 ```
 
@@ -118,8 +118,9 @@ Zero results is a success, with a hint about which filter to loosen.
 src/server/    createServer, tools, schemas, stdio.ts, http.ts
 src/ctgov/     CtGovSource, query builder, HTTP client, cache, limiter, mapping
 src/cli/       tool loop, LlmProvider, Anthropic provider
+src/evals/     FrozenSource, hosts, runner, graders, report
 test/          unit, integration, fixtures (recorded API responses)
-evals/         questions, corpus, injection cases, graders, results
+evals/         questions, corpus, injection cases, results
 ```
 
 | Concern | Decision |
@@ -165,18 +166,18 @@ tool runner, because the loop is what this part of the project should show.
 ## 5. Evals (separate from tests)
 
 **Frozen data.** Models word searches differently, so replaying recorded URLs would fail on
-harmless variations. Evals instead run the real server and tools on `FixtureSource`: about 40 real
+harmless variations. Evals instead run the real server and tools on `FrozenSource`: 42 real
 trials saved in the repo, with a simple deterministic search. Limitation, to be stated in the
 README: this measures the model and the tool design, **not** ClinicalTrials.gov's search ranking.
 
 **30 questions:** 9 search, 6 trial details, 6 eligibility, 5 comparison, 4 where the right answer
 is "not available" or no tool is needed. I prefer obscure trials, so memory alone is not enough.
-Every expected answer is marked `reviewed: false` until **you** approve it, and the runner refuses to
-produce publishable numbers while any are unreviewed.
+Every expected answer is marked `reviewed: false` until **you** approve it, and reports are marked as
+drafts while any are unreviewed.
 
 | Metric | How it is graded |
 |---|---|
-| Tool choice | Calls include an accepted tool and no forbidden one |
+| Tool choice | Calls include an accepted tool, or no tool where none is needed |
 | Arguments | Per-question rules on key arguments (e.g. `status` contains `RECRUITING`) |
 | Correct answer | Required facts are present |
 | Supported answer | Every NCT ID, number and date in the answer appears in the tool results |

@@ -2,7 +2,8 @@ import { parseArgs } from 'node:util';
 import Anthropic from '@anthropic-ai/sdk';
 import { AnthropicProvider } from './anthropic-provider.js';
 import { runToolLoop, type LoopEvent, type LoopResult } from './loop.js';
-import { connectTools } from './mcp-tools.js';
+import { connectTools, OWN_SERVER } from './mcp-tools.js';
+import { basePrompt } from './prompt.js';
 
 const DEFAULT_MODEL = 'claude-haiku-5-5';
 const DEFAULT_MAX_STEPS = 8;
@@ -51,11 +52,6 @@ function readOptions() {
   return { question, maxSteps, url, apiKey, model: values.model };
 }
 
-function systemPrompt(serverInstructions: string): string {
-  const today = new Date().toISOString().slice(0, 10);
-  return `You answer questions about clinical trials with the tools you are given. Be concise. Today is ${today}.\n\n${serverInstructions}`;
-}
-
 /** The answer goes to stdout. Progress goes to stderr, so the answer can be piped to a file. */
 function show(event: LoopEvent): void {
   if (event.type === 'text') process.stdout.write(event.text);
@@ -80,12 +76,12 @@ async function main(): Promise<number> {
     stop.abort(new Error('Stopped.'));
   });
 
-  const tools = await connectTools(options.url);
+  const tools = await connectTools(options.url ?? OWN_SERVER);
   try {
     const result = await runToolLoop({
       provider: new AnthropicProvider(options.model, options.apiKey),
       tools,
-      system: systemPrompt(tools.instructions),
+      system: `${basePrompt(new Date().toISOString().slice(0, 10))}\n\n${tools.instructions}`,
       question: options.question,
       maxSteps: options.maxSteps,
       onEvent: show,
