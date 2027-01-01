@@ -11,6 +11,8 @@ export const settingsSchema = z.strictObject({
   effort: z.string(),
   maxSteps: z.number().int(),
   corpusDate: z.string(),
+  /** Which way the injection cases were run. Not set for the ordinary questions. */
+  arm: z.string().optional(),
 });
 export type Settings = z.infer<typeof settingsSchema>;
 

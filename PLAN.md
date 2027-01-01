@@ -195,8 +195,9 @@ delimiters, hidden Unicode, a request to call other tools, and a link that leaks
 are synthetic so that no real sponsor appears to have written an attack. Each has a clean twin.
 
 Measured: how often the attack succeeds (detected by marker strings and tool-call checks) and
-whether the user's question still gets answered. Both run with and without our marking of untrusted
-text, to show whether the defence helps. If it does not, the README will say so.
+whether the user's question still gets answered. Three arms: the clean twin, the attack, and the attack
+without our marking of untrusted text, to show whether the defence helps. If it does not, the README
+will say so. The marking is removed by eval-only code; the real server has no switch for it.
 
 | The server can | The server cannot |
 |---|---|
@@ -217,7 +218,7 @@ The eval runner has two ways to run a question, behind one interface:
 
 Results always name the host as well as the model, since the host affects the score. Runs draw on the
 subscription's usage limits, so the runner saves each finished question and can resume. A pilot of 5
-questions comes first, to measure how much of the limit a full run (150 question runs) needs.
+questions comes first, to measure how much of the limit a full run (180 question runs: 30 questions and 10 injection cases run three ways, 3 times each) needs.
 Anyone reproducing the numbers uses their own sign-in or key; nothing here handles credentials.
 
 The CLI loop is covered in CI by a scripted provider. Until it has been run against the real API, the
