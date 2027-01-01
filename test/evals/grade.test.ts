@@ -75,6 +75,18 @@ describe('grade', () => {
     expect(run(answer)).toMatchObject({ passed: { supported: false }, problems: [problem] });
   });
 
+  it('accepts "and 7 others" only for a list of 8', () => {
+    const countries = ['Poland', 'Germany', 'Spain', 'Italy', 'France', 'Canada', 'Japan', 'Peru'];
+    const listed = [{ ...search, result: JSON.stringify({ countries }) }];
+    expect(run('In Poland and 7 others.', {}, listed).problems).toEqual([]);
+    expect(run('In Poland and 6 others.', {}, listed).problems).toEqual(['Unsupported number: 6']);
+    expect(run('It has 7 sites.', {}, listed).problems).toEqual(['Unsupported number: 7']);
+  });
+
+  it('does not grade support when no tool is needed', () => {
+    expect(run('Phase 3 takes 1 to 4 years.', { tools: [] }, []).passed.supported).toBeNull();
+  });
+
   it('accepts a number the model had to work out, if the question allows it', () => {
     expect(run('200 more', { derived: [200] }).passed.supported).toBe(true);
   });

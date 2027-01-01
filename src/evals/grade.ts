@@ -25,7 +25,9 @@ export function grade(question: Question, transcript: Graded, today: string): Gr
     tools: check(toolProblems(question, calls)),
     arguments: question.calls ? check(argumentProblems(question.calls, calls)) : null,
     answer: outcome === 'answered' && check(answerProblems(question, transcript.answer)),
-    supported: outcome === 'answered' && check(supportProblems(question, transcript, today)),
+    // A question that needs no tool is answered from general knowledge, so there is nothing to support it.
+    supported:
+      question.tools.length === 0 ? null : outcome === 'answered' && check(supportProblems(question, transcript, today)),
   };
   if (outcome !== 'answered') problems.push(`No answer: ${outcome}`);
   return { passed, problems };
@@ -76,13 +78,18 @@ function supportProblems({ derived = [] }: Question, transcript: Graded, today: 
   const evidence = plain([transcript.question, today, ...results].join('\n'));
   const known = findDates(evidence);
   const knownIds = nctIds(evidence);
-  const answer = findDates(plain(transcript.answer).replace(/https?:\/\/\S+/g, ' '));
+  const lengths = transcript.calls.flatMap(({ result }) => listLengths(result));
+  const text = plain(transcript.answer)
+    .replace(/https?:\/\/\S+/g, ' ')
+    // "Poland and 7 others" is right for a list of 8.
+    .replace(/\b(\d+)(?= others?\b)/gi, (number) => (lengths.includes(Number(number) + 1) ? ' ' : number));
+  const answer = findDates(text);
   const answerIds = nctIds(transcript.answer);
 
   const numbers = new Set([
     ...findNumbers(known.rest),
     ...known.dates.map((date) => Number(date.slice(0, 4))),
-    ...transcript.calls.flatMap(({ result }) => listLengths(result)), // "8 countries"
+    ...lengths, // "8 countries"
     ...derived,
     answerIds.size, // "these 3 trials"
   ]);

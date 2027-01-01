@@ -32,7 +32,7 @@ and the Anthropic API instead, which costs money.
 | Tool choice | it used a suitable tool, or none where none is needed |
 | Arguments | one call had the key arguments right (only for questions that set rules) |
 | Correct answer | its "Matches:" line lists exactly the expected trials, and it states the required facts |
-| Supported answer | every trial ID, date and number in it comes from a tool result or the question |
+| Supported answer | every trial ID, date and number in it comes from a tool result or the question (not graded if no tool is needed) |
 
 Questions about a list of trials ask the model to end with a line "Matches:" and the NCT IDs, because a
 good answer may also mention trials it ruled out.
