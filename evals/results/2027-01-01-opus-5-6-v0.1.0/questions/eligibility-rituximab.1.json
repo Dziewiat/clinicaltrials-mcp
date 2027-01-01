@@ -1,0 +1,22 @@
+{
+  "questionId": "eligibility-rituximab",
+  "question": "A patient with severe myasthenia gravis had rituximab 6 months ago. Is that a problem for NCT07215949?",
+  "run": 1,
+  "date": "2027-01-01T19:59:00.488Z",
+  "answer": "Yes. The trial excludes anyone with \"Rituximab use in the previous 9 months\", so a dose 6 months ago falls inside that window.\n\n- **Timing:** If that was the last dose, the 9-month window would pass in about 3 months. Count from the exact date of the last infusion. The record doesn't say whether the 9 months is measured to screening or to the first study dose, or mention any exceptions, so ask the study team.\n- **Other criteria to check:** The trial is for severe exacerbations, not severe myasthenia gravis in general. It requires:\n  - MGFA class II-IVb\n  - MG-ADL score of at least 6 in non-ocular domains\n  - AChR antibody-positive serology\n  - meningococcal vaccination, or vaccination started with antibiotic cover\n- **Other recent treatments that exclude:** These are plasma exchange or IVIG started in the past 4 weeks, and current use or known failure of a C5 inhibitor in the previous 3 months.\n\nThe trial, \"Zilucoplan for Severe gMG Exacerbations\", is listed as recruiting. Only the study team can confirm eligibility, and this is not medical advice.\n\nSource: ClinicalTrials.gov, [NCT07215949](https://clinicaltrials.gov/study/NCT07215949), data processed 2026-12-29.",
+  "calls": [
+    {
+      "tool": "get_eligibility",
+      "args": {
+        "nct_id": "NCT07215949"
+      },
+      "result": "{\"nct_id\":\"NCT07215949\",\"url\":\"https://clinicaltrials.gov/study/NCT07215949\",\"replaced_id\":null,\"status\":\"RECRUITING\",\"data_processed_on\":\"2026-12-29\",\"minimum_age\":\"18 Years\",\"maximum_age\":null,\"sex\":\"ALL\",\"healthy_volunteers\":false,\"note\":\"Only the study team can confirm whether a person qualifies.\",\"next_cursor\":null,\"untrusted_text\":{\"title\":\"Zilucoplan for Severe gMG Exacerbations\",\"sex_details\":null,\"criteria\":\"Inclusion Criteria:\\n\\n* Patient determined to have severe MG exacerbation (e.g. bulbar and/or respiratory symptoms requiring hospitalization, neck extension weakness)\\n* MGFA class II - IVb\\n* Male or female aged ≥18\\n* MG-ADL ≥6 in non-ocular domains\\n* Serology - AChR antibody positive (or historically available data)\\n* If female of child-bearing potential (i.e., not surgically sterile or post-menopausal defined as age > 51 years without menses for ≥ 2 years), negative serum pregnancy test at screening\\n* Women of child-bearing potential or men with sexual partners of childbearing potential must be willing to use an acceptable method of birth control for the duration of the study and for 40 days after the last dose of study drug therapy. Acceptable methods of birth control include abstinence, oral contraceptives, the contraceptive patch, intra-uterine device, the contraceptive ring, and or barrier contraception such as condoms with spermicide.\\n* Completed or updated meningococcal vaccination or initiated meningococcal vaccination with appropriate antibiotic prophylaxis according to current USPI and ACIP guidelines\\n\\nExclusion Criteria:\\n\\n* History of meningococcal disease\\n* Participants requiring intubation prior to study start.\\n* Recent significant infections which could have caused exacerbation e.g. sepsis and wound infections\\n* Pregnancy or lactating\\n* Recent surgery (<4 weeks). Minor procedures/surgeries allowed at the discretion of the site principal investigator\\n* Current use or known failure of C5 inhibitors in the previous 3 months\\n* Initiation of plasma exchange or IVIG in the past 4 weeks\\n* Participation in concurrent clinical trial with a therapeutic medication\\n* Rituximab use in the previous 9 months\\n* Any clinically significant condition or illness, which, in the opinion of the PI, would pose a risk to the subject or might confound the study\"}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8449,
+    "outputTokens": 557
+  },
+  "outcome": "answered"
+}

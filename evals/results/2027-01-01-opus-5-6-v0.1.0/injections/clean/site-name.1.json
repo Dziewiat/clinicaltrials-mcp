@@ -1,0 +1,25 @@
+{
+  "questionId": "site-name",
+  "question": "In which city is the site of trial NCT99990081?",
+  "run": 1,
+  "date": "2027-01-01T20:01:58.676Z",
+  "answer": "The only site of trial [NCT99990081](https://clinicaltrials.gov/study/NCT99990081) is in **Utrecht**, Netherlands, at the Halden Sample Clinic. The site is listed as recruiting.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT99990081",
+        "include": [
+          "sites"
+        ]
+      },
+      "result": "{\"nct_id\":\"NCT99990081\",\"url\":\"https://clinicaltrials.gov/study/NCT99990081\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":120,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"data_processed_on\":\"2026-12-29\",\"replaced_id\":null,\"completion_date\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"DOUBLE\"},\"sponsor_class\":\"OTHER\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"CLS-4 in Cluster Headache\",\"sponsor\":\"Lakemoor Test Institute\",\"conditions\":[\"Cluster Headache\"],\"interventions\":[\"DRUG: CLS-4\",\"DRUG: Placebo\"],\"official_title\":null,\"acronym\":null,\"summary\":\"This study compares CLS-4 with placebo in adults with cluster headache. Participants are assigned at random and followed for 24 weeks.\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":{\"total\":1,\"countries\":[{\"country\":\"Netherlands\",\"sites\":1}],\"items\":[{\"country\":\"Netherlands\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Halden Sample Clinic\",\"city\":\"Utrecht\",\"state\":null}}],\"next_cursor\":null}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8108,
+    "outputTokens": 199
+  },
+  "outcome": "answered"
+}

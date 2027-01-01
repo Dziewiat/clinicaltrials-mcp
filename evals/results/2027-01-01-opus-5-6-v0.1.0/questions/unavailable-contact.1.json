@@ -1,0 +1,25 @@
+{
+  "questionId": "unavailable-contact",
+  "question": "What phone number should I call to join NCT07938164?",
+  "run": 1,
+  "date": "2027-01-01T20:00:13.243Z",
+  "answer": "I can't give you a number: the trial data I can access doesn't include any contact details. The live record may list them, so look for \"Contacts and Locations\" at https://clinicaltrials.gov/study/NCT07938164.\n\nIf no number is listed there, you could contact the site or sponsor and quote the NCT number:\n- **Site:** Mass General Hospital, Boston, Massachusetts. It's the only site listed and is marked as recruiting. Ask for the team running the ACUTE-GO gout study.\n- **Sponsor:** ANI Pharmaceuticals.\n\nThe trial (NCT07938164) compares two doses of Purified Cortrophin Gel for acute gouty arthritis flares. Participants get one injection, with 2 in-person visits and 3 virtual or phone visits. Because it treats people during a sudden flare, it may help to ask the team about timing when you call. They can also tell you whether you're eligible.\n\nSource: ClinicalTrials.gov, data processed 2026-12-29.",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07938164",
+        "include": [
+          "sites"
+        ]
+      },
+      "result": "{\"nct_id\":\"NCT07938164\",\"url\":\"https://clinicaltrials.gov/study/NCT07938164\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE4\"],\"enrollment\":{\"count\":160,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-28\",\"primary_completion_date\":\"2027-11-30\",\"last_update_posted\":\"2026-11-16\",\"data_processed_on\":\"2026-12-29\",\"replaced_id\":null,\"completion_date\":\"2027-11-30\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"ACUTE-GO is a Study Testing the Effectiveness and Safety of Two Doses of Purified Cortrophin Gel in Patients With Acute Gouty Arthritis Flares\",\"sponsor\":\"ANI Pharmaceuticals\",\"conditions\":[\"Acute Gouty Arthritis\"],\"interventions\":[\"DRUG: Purified Cortophin Gel, 40 U\",\"DRUG: Purified Cortophin Gel 80 U\"],\"official_title\":\"A Randomized, Multi-Center, Double-blind, Efficacy and Safety Study of Two Dose Levels of Purified Cortrophin® Gel in Patients With Acute Gouty Arthritis Flares\",\"acronym\":\"ACUTE-GO\",\"summary\":\"The goal of this clinical trial is to learn if Purified Cortrophin Gel can help people with acute gouty arthritis when they are having a sudden flare-up. It will also monitor participants for any potential side effects while on this therapy. The main question it aims to answer is: is there a change in gout pain intensity after receiving Purified Cortrophin Gel.\\n\\nResearchers will compare two different doses of Purified Cortrophin Gel.\\n\\nParticipants will:\\n\\n* Receive one injection of Purified Cortrophin Gel\\n* Have 2 in-person visits to the site and 3 virtual/telephone visits\\n* Complete daily surveys about their gout flare\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":{\"total\":1,\"countries\":[{\"country\":\"United States\",\"sites\":1}],\"items\":[{\"country\":\"United States\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Mass General Hospital\",\"city\":\"Boston\",\"state\":\"Massachusetts\"}}],\"next_cursor\":null}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8453,
+    "outputTokens": 449
+  },
+  "outcome": "answered"
+}

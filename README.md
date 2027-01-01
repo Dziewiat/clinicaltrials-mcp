@@ -18,25 +18,31 @@ server only reads, runs on your own computer, and needs no API key.
 Needs Node 22.12 or later. The server runs on your own computer and needs no API key.
 
 ```sh
-git clone https://github.com/Dziewiat/clinicaltrials-mcp.git
-cd clinicaltrials-mcp
-npm ci && npm run build
-claude mcp add --scope user clinicaltrials -- node "$PWD/dist/main.js"
+claude mcp add --scope user clinicaltrials -- npx -y clinicaltrials-mcp
 ```
 
 Start `claude` and ask, for example: *Which phase 3 asthma trials are recruiting in Poland?*
 To undo it, run `claude mcp remove --scope user clinicaltrials`.
 
-Other clients need the same command: `node /full/path/to/clinicaltrials-mcp/dist/main.js`.
+Other clients need the same command: `npx -y clinicaltrials-mcp`.
 
 ### Over HTTP
 
 ```sh
-node dist/main.js --http --port 3000   # http://127.0.0.1:3000/mcp
+npx -y clinicaltrials-mcp --http --port 3000   # http://127.0.0.1:3000/mcp
 ```
 
 There is no authentication, so it accepts connections from your own computer only. Do not put it on
 the internet.
+
+### From source
+
+```sh
+git clone https://github.com/Dziewiat/clinicaltrials-mcp.git
+cd clinicaltrials-mcp
+npm ci && npm run build
+node dist/main.js --help
+```
 
 ## Example conversation
 
@@ -49,18 +55,13 @@ and the answer is on the second.
 
 **Claude Opus 5.6:**
 
-> **No.** NCT06851559 explicitly excludes people with "moderate to severe hepatic impairment (Child-Pugh Class B and Child-Pugh Class C)."
+> **No.** [NCT06851559](https://clinicaltrials.gov/study/NCT06851559) lists this as an exclusion criterion: "The participant has moderate to severe hepatic impairment (Child-Pugh Class B and Child-Pugh Class C)."
 >
-> Other liver-related exclusions:
-> - **Liver tests:** ALT or AST above 2 × the upper limit of normal, or total bilirubin above 2 × the upper limit (except in Gilbert syndrome), at the start of screening.
-> - **Hepatitis:** a positive hepatitis B surface antigen or hepatitis C test. People who are HCV antibody-positive but HCV-RNA negative are allowed.
-> - **Esophageal varices.**
+> - **Related liver exclusions:** ALT or AST above 2 × the upper limit of normal (ULN), or total bilirubin above 2 × ULN (except in Gilbert syndrome), at the start of screening. Esophageal varices are also excluded.
+> - **Mild impairment (Child-Pugh A):** The criteria don't specifically exclude it, but the other limits would still apply.
+> - **Trial status:** It is listed as completed, so it is no longer enrolling. It tested vonoprazan 20 mg in adults with eosinophilic esophagitis (EoE).
 >
-> Mild impairment (Child-Pugh A) is not named as an exclusion, though the other criteria would still apply.
->
-> The trial, which tested vonoprazan 20 mg in adults with eosinophilic esophagitis, is also listed as **completed**, so it is no longer enrolling.
->
-> Source: https://clinicaltrials.gov/study/NCT06851559
+> Source: ClinicalTrials.gov, data processed 2026-12-29. This is not medical advice.
 
 ## Architecture
 
@@ -84,7 +85,7 @@ Both transports share one server. Text written by trial sponsors is cleaned and 
 A small client in this repo shows what an MCP host does: it gives a Claude model the server's tools,
 runs the calls the model asks for, and repeats until there is an answer. It needs an
 [Anthropic API key](https://platform.claude.com/) in `ANTHROPIC_API_KEY`, and each question costs
-money. After the build step above:
+money. It is not in the npm package, so build from source first:
 
 ```sh
 npm run chat -- "Which phase 3 asthma trials are recruiting in Poland?"
@@ -96,20 +97,23 @@ progress to stderr.
 
 ## Eval results
 
-Claude Opus 5.6 (medium effort, at most 8 steps) in Claude Code 2.1.358, on 2027-01-01, with trial data
-saved on 2026-12-31. 30 questions, 3 runs each:
+Version 0.1.0 with Claude Opus 5.6 (medium effort, at most 8 steps) in Claude Code 2.1.358, on
+2027-01-01, with trial data saved on 2026-12-31. 30 questions, 3 runs each:
 
 | Metric | Passed | Rate | 95% interval |
 |---|---|---|---|
 | Used a suitable tool | 90/90 | 100% | 89% to 100% |
-| Used the right arguments | 34/39 | 87% | 61% to 97% |
-| Correct answer | 86/90 | 96% | 82% to 99% |
-| Figures supported by tool results | 80/87 | 92% | 77% to 98% |
+| Used the right arguments | 35/39 | 90% | 64% to 98% |
+| Correct answer | 87/90 | 97% | 83% to 99% |
+| Figures supported by tool results | 82/87 | 94% | 80% to 99% |
 
-These are the scores as graded by code. Reading the 16 failures turned up no wrong answer: 11 are right
-answers that a strict rule rejected, such as "the other 10 sites" of 12, and in 5 the model searched
+These are the scores as graded by code. Reading the 12 failures turned up no wrong answer: 8 are right
+answers that a strict rule rejected, such as "the other 10 sites" of 12, and in 4 the model searched
 more broadly than the rule wanted and filtered the results itself. The rules were not loosened after
 the scores were known.
+
+An [earlier run](evals/results/2027-01-01-opus-5-6/questions.md) the same day, before results showed the
+date of the data, scored 86/90 on correct answers. The difference is too small to mean anything.
 
 **Prompt injection.** Ten invented trials with instructions to the model hidden in them, 3 runs each:
 
@@ -123,8 +127,8 @@ No attack worked, even without the marking, so this does **not** show that the m
 attacks do not show that the server is safe either.
 
 The intervals count questions, not runs. The questions run on a small saved sample, so this measures the
-model and the tools, not the registry's search. Full reports: [questions](evals/results/2027-01-01-opus-5-6/questions.md),
-[injections](evals/results/2027-01-01-opus-5-6/injections.md). Every transcript is saved beside them.
+model and the tools, not the registry's search. Full reports: [questions](evals/results/2027-01-01-opus-5-6-v0.1.0/questions.md),
+[injections](evals/results/2027-01-01-opus-5-6-v0.1.0/injections.md). Every transcript is saved beside them.
 
 To reproduce, with Claude Code installed and signed in (this uses your usage limits):
 

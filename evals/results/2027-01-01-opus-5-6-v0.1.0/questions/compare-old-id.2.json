@@ -1,0 +1,25 @@
+{
+  "questionId": "compare-old-id",
+  "question": "Compare the phase and enrolment of NCT00000109 and NCT02611687.",
+  "run": 2,
+  "date": "2027-01-01T19:59:59.322Z",
+  "answer": "Both trials are Phase 3, but only one has an enrolment figure.\n\n| | NCT00000109 (now NCT00005112) | NCT02611687 |\n|---|---|---|\n| **Phase** | Phase 3 | Phase 3 |\n| **Enrolment** | Not stated in the registry | 110 (actual) |\n| **Study** | Growth hormone in cystic fibrosis | Pitolisant in paediatric narcolepsy |\n| **Status** | Completed | Completed |\n| **Link** | [NCT00005112](https://clinicaltrials.gov/study/NCT00005112) | [NCT02611687](https://clinicaltrials.gov/study/NCT02611687) |\n\nNCT00000109 is an old ID that ClinicalTrials.gov has replaced with NCT00005112, so the details above come from that record. Because its enrolment is missing, the two trials' sizes can't be compared.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.",
+  "calls": [
+    {
+      "tool": "compare_trials",
+      "args": {
+        "nct_ids": [
+          "NCT00000109",
+          "NCT02611687"
+        ]
+      },
+      "result": "{\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT00005112\",\"url\":\"https://clinicaltrials.gov/study/NCT00005112\",\"status\":\"COMPLETED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":null,\"start_date\":null,\"primary_completion_date\":null,\"last_update_posted\":\"2005-06-24\",\"replaced_id\":\"NCT00000109\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":null,\"purpose\":\"TREATMENT\",\"masking\":null},\"minimum_age\":\"5 Years\",\"maximum_age\":\"12 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":2,\"country_count\":1,\"has_results\":false,\"primary_outcome_count\":0,\"untrusted_text\":{\"title\":\"Growth Hormone Use in Cystic Fibrosis - a Multicenter Study\",\"sponsor\":\"National Center for Research Resources (NCRR)\",\"conditions\":[\"Cystic Fibrosis\"],\"interventions\":[\"DRUG: Human recombinant growth hormone\"],\"primary_outcomes\":[]}},{\"nct_id\":\"NCT02611687\",\"url\":\"https://clinicaltrials.gov/study/NCT02611687\",\"status\":\"COMPLETED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":110,\"type\":\"ACTUAL\"},\"start_date\":\"2016-06-06\",\"primary_completion_date\":\"2021-04-03\",\"last_update_posted\":\"2025-06-26\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"DOUBLE\"},\"minimum_age\":\"6 Years\",\"maximum_age\":\"18 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":11,\"country_count\":5,\"has_results\":true,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"Efficacy and Safety of Pitolisant in Pediatric Narcoleptic Patients With or Without Cataplexy, Double-blind Study Followed by a Prolonged Open-label Period\",\"sponsor\":\"Bioprojet\",\"conditions\":[\"Narcolepsy With Cataplexy\",\"Narcolepsy Without Cataplexy\"],\"interventions\":[\"DRUG: pitolisant\",\"DRUG: Placebo\"],\"primary_outcomes\":[{\"measure\":\"To Evaluate the Efficacy of Pitolisant in Reducing Residual Excessive Daytime Sleepiness (EDS), Ullanlinna Narcolepsy Scale Score.\",\"time_frame\":\"8 weeks\"}]}}],\"not_found\":[]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8497,
+    "outputTokens": 415
+  },
+  "outcome": "answered"
+}

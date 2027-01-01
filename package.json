@@ -1,9 +1,22 @@
 {
   "name": "clinicaltrials-mcp",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "description": "MCP server for searching and comparing clinical trials from ClinicalTrials.gov",
   "license": "MIT",
+  "author": "Dziewiat",
+  "homepage": "https://github.com/Dziewiat/clinicaltrials-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dziewiat/clinicaltrials-mcp.git"
+  },
+  "bugs": "https://github.com/Dziewiat/clinicaltrials-mcp/issues",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "clinical-trials",
+    "clinicaltrials-gov"
+  ],
   "type": "module",
   "engines": {
     "node": ">=22.12"
@@ -16,7 +29,8 @@
     "chat": "node dist/cli/main.js",
     "evals": "node dist/evals/main.js",
     "corpus:record": "npm run build && node scripts/record-corpus.mjs",
-    "fixtures:record": "npm run build && node scripts/record-fixtures.mjs"
+    "fixtures:record": "npm run build && node scripts/record-fixtures.mjs",
+    "prepublishOnly": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && npm run build && npm run lint && npm run typecheck && npm test"
   },
   "devDependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -39,6 +53,8 @@
   "files": [
     "dist",
     "!dist/cli",
-    "!dist/evals"
+    "!dist/evals",
+    "!dist/**/*.d.ts",
+    "!dist/**/*.map"
   ]
 }

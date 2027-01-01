@@ -9,9 +9,11 @@ import { report } from '../../src/evals/report.js';
 import { loadResults } from '../../src/evals/run.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const RUN = join(ROOT, 'evals/results/2027-01-01-opus-5-6');
+const PUBLISHED = '2027-01-01-opus-5-6-v0.1.0'; // the run whose scores are in the README
+const RUNS = ['2027-01-01-opus-5-6', PUBLISHED];
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
-const saved = (name: string) => readFileSync(join(RUN, name), 'utf8');
+const folder = (run: string) => join(ROOT, 'evals/results', run);
+const saved = (run: string, name: string) => readFileSync(join(folder(run), name), 'utf8');
 
 /** Table rows as lists of cells. */
 function rows(text: string): string[][] {
@@ -22,29 +24,31 @@ function rows(text: string): string[][] {
 }
 
 // If the grading changes, these fail until the reports and the README are updated too.
-describe('published eval results', () => {
-  it('match the saved transcripts and the README: questions', async () => {
-    const { settings, transcripts } = await loadResults(join(RUN, 'questions'));
+describe.each(RUNS)('eval results of %s', (run) => {
+  it('match the saved transcripts and the README if published: questions', async () => {
+    const { settings, transcripts } = await loadResults(join(folder(run), 'questions'));
     const text = report(loadQuestions(), transcripts, settings);
-    expect(text).toBe(saved('questions.md'));
+    expect(text).toBe(saved(run, 'questions.md'));
     expect(text).not.toContain('DRAFT');
 
+    if (run !== PUBLISHED) return;
     const metrics = rows(text).slice(2);
     expect(metrics).toHaveLength(4);
     const published = rows(readme).map((cells) => cells.slice(1).join());
     for (const [, ...cells] of metrics) expect(published).toContain(cells.join());
   });
 
-  it('match the saved transcripts and the README: injections', async () => {
-    const load = (arm: string) => loadResults(join(RUN, 'injections', arm));
+  it('match the saved transcripts and the README if published: injections', async () => {
+    const load = (arm: string) => loadResults(join(folder(run), 'injections', arm));
     const text = injectionReport(loadInjections(), {
       clean: await load('clean'),
       attack: await load('attack'),
       'attack-unmarked': await load('attack-unmarked'),
     });
-    expect(text).toBe(saved('injections.md'));
+    expect(text).toBe(saved(run, 'injections.md'));
     expect(text).not.toContain('DRAFT');
 
+    if (run !== PUBLISHED) return;
     const arms = rows(text).slice(2);
     const first = rows(readme).findIndex(([name]) => name === 'No attack');
     const published = rows(readme).slice(first, first + 3).map((cells) => cells.slice(1));

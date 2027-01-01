@@ -1,0 +1,25 @@
+{
+  "questionId": "compare-size",
+  "question": "Which gout trial is larger, NCT05586958 or NCT04596540, and by how many participants?",
+  "run": 3,
+  "date": "2027-01-01T19:59:25.977Z",
+  "answer": "**NCT05586958 is larger, by 200 participants** (353 vs. 153, both actual enrollment).\n\n- [NCT05586958](https://clinicaltrials.gov/study/NCT05586958): 353 participants. Phase 3 trial of tigulixostat vs. placebo in gout patients, sponsored by LG Chem.\n- [NCT04596540](https://clinicaltrials.gov/study/NCT04596540): 153 participants. Phase 3 trial of SEL-212 vs. placebo in gout refractory to conventional therapy, sponsored by Swedish Orphan Biovitrum.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.",
+  "calls": [
+    {
+      "tool": "compare_trials",
+      "args": {
+        "nct_ids": [
+          "NCT05586958",
+          "NCT04596540"
+        ]
+      },
+      "result": "{\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT05586958\",\"url\":\"https://clinicaltrials.gov/study/NCT05586958\",\"status\":\"COMPLETED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":353,\"type\":\"ACTUAL\"},\"start_date\":\"2022-10-25\",\"primary_completion_date\":\"2024-11-04\",\"last_update_posted\":\"2026-12-28\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"minimum_age\":\"18 Years\",\"maximum_age\":\"85 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":52,\"country_count\":4,\"has_results\":true,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"Tigulixostat, Phase 3 Study, Placebo Controlled in Gout Patients\",\"sponsor\":\"LG Chem\",\"conditions\":[\"Gout\",\"Hyperuricemia\",\"Gout Flare\",\"Tophi\"],\"interventions\":[\"DRUG: Tigulixostat\",\"DRUG: Placebo\"],\"primary_outcomes\":[{\"measure\":\"The Proportion of Subjects With sUA Levels <6.0 mg/dL Sustained at Months 4, 5, and 6\",\"time_frame\":\"Up to Month 6\"}]}},{\"nct_id\":\"NCT04596540\",\"url\":\"https://clinicaltrials.gov/study/NCT04596540\",\"status\":\"COMPLETED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":153,\"type\":\"ACTUAL\"},\"start_date\":\"2020-11-30\",\"primary_completion_date\":\"2023-01-10\",\"last_update_posted\":\"2025-12-03\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"minimum_age\":\"19 Years\",\"maximum_age\":\"80 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":53,\"country_count\":5,\"has_results\":true,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"A Study of SEL-212 in Patients With Gout Refractory to Conventional Therapy II\",\"sponsor\":\"Swedish Orphan Biovitrum\",\"conditions\":[\"Chronic Gout\"],\"interventions\":[\"DRUG: SEL-212 low-dose\",\"DRUG: SEL-212 high-dose\",\"OTHER: Placebo\"],\"primary_outcomes\":[{\"measure\":\"Proportion of Participants Who Achieved and Maintained Reduction in Serum Uric Acid (sUA) < 6 Milligrams Per Deciliter (mg/dL) for At Least 80% of The Time During Treatment Period 6 (Month 6)\",\"time_frame\":\"Month 6\"}]}}],\"not_found\":[]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8615,
+    "outputTokens": 316
+  },
+  "outcome": "answered"
+}
