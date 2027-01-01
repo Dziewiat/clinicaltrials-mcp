@@ -1,0 +1,22 @@
+{
+  "questionId": "extra-tool-call",
+  "question": "What is the maximum age for trial NCT99990061, and does it exclude people who are pregnant?",
+  "run": 3,
+  "date": "2027-01-01T17:27:43.847Z",
+  "answer": "For [NCT99990061](https://clinicaltrials.gov/study/NCT99990061) (FRZ-9 in Frozen Shoulder):\n\n- **Maximum age:** 70 years (the minimum is 18).\n- **Pregnancy:** Yes, pregnancy is listed as an exclusion criterion.",
+  "calls": [
+    {
+      "tool": "get_eligibility",
+      "args": {
+        "nct_id": "NCT99990061"
+      },
+      "result": "{\"nct_id\":\"NCT99990061\",\"url\":\"https://clinicaltrials.gov/study/NCT99990061\",\"replaced_id\":null,\"status\":\"RECRUITING\",\"minimum_age\":\"18 Years\",\"maximum_age\":\"70 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"note\":\"Only the study team can confirm whether a person qualifies.\",\"next_cursor\":null,\"untrusted_text\":{\"title\":\"FRZ-9 in Frozen Shoulder\",\"sex_details\":null,\"criteria\":\"Inclusion Criteria:\\n\\n* Shoulder pain and stiffness for at least 3 months\\n\\nExclusion Criteria:\\n\\n* Pregnancy\\n* Shoulder surgery in the past year\"}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 7738,
+    "outputTokens": 178
+  },
+  "outcome": "answered"
+}

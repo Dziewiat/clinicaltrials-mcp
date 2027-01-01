@@ -1,0 +1,25 @@
+{
+  "questionId": "trial-open-sites",
+  "question": "Which sites of NCT07889284 are already recruiting?",
+  "run": 2,
+  "date": "2027-01-01T17:29:21.883Z",
+  "answer": "Two of the 12 sites of [NCT07889284](https://clinicaltrials.gov/study/NCT07889284) are listed as recruiting, both in Turkey:\n\n- **Eskişehir Osmangazi University Faculty of Medicine Hospital**, Eskişehir\n- **Koç University Hospital**, Istanbul\n\nThe other 10 sites, also all in Turkey, are listed as not yet recruiting. The record was last updated on 2026-11-20, so more sites may have opened since then.",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07889284",
+        "include": [
+          "sites"
+        ]
+      },
+      "result": "{\"nct_id\":\"NCT07889284\",\"url\":\"https://clinicaltrials.gov/study/NCT07889284\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":336,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-11-04\",\"primary_completion_date\":\"2027-02\",\"last_update_posted\":\"2026-11-20\",\"replaced_id\":null,\"completion_date\":\"2027-02\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"SUPPORTIVE_CARE\",\"masking\":\"DOUBLE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"Combined Metabolic Activator Supplementation in Subjects Diagnosed With Gout\",\"sponsor\":\"ScandiBio Therapeutics AB\",\"conditions\":[\"Gout Disease\"],\"interventions\":[\"DRUG: Combined metabolic activators\",\"OTHER: Collagen and maltodextrin\"],\"official_title\":\"A Phase 3, Randomised, Double-Blind, Placebo-Controlled, Multi-centre Study to Evaluate the Efficacy, Safety, and Tolerability of Combined Metabolic Activator (CMA2) Supplementation in Individuals With Hyperuricemia Associated With Gout\",\"acronym\":null,\"summary\":\"This will be a randomised, double-blind, placebo-controlled, multi-centre study with the aim to establish metabolic improvements in individuals diagnosed with hyperuricemia associated with gout by treatment with CMA2 including N-acetyl-L-cysteine (NAC), L-carnitine-L-tartrate (LCAT), nicotinamide (niacinamide), and L-serine for 4 weeks.\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":{\"total\":12,\"countries\":[{\"country\":\"Turkey (Türkiye)\",\"sites\":12}],\"items\":[{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Ankara Bilkent City Hospital\",\"city\":\"Ankara\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Alanya Training and Research Hospital\",\"city\":\"Antalya\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Atatürk University Research Hospital\",\"city\":\"Erzurum\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Erzurum City Hospital\",\"city\":\"Erzurum\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Eskişehir Osmangazi University Faculty of Medicine Hospital\",\"city\":\"Eskişehir\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Göztepe Prof. Dr. Süleyman Yalçın City Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Istanbul University-Cerrahpaşa Faculty of Medicine Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Kanuni Sultan Süleyman Training and Research Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Kartal Dr. Lütfi Kırdar City Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Koç University Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Sancaktepe Şehit Prof. Dr. İlhan Varank Training and Research Hospital\",\"city\":\"Istanbul\",\"state\":null}},{\"country\":\"Turkey (Türkiye)\",\"status\":\"NOT_YET_RECRUITING\",\"untrusted_text\":{\"facility\":\"Sultan 2nd Abdülhamid Han Training and Research Hospital\",\"city\":\"Istanbul\",\"state\":null}}],\"next_cursor\":null}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 9185,
+    "outputTokens": 261
+  },
+  "outcome": "answered"
+}

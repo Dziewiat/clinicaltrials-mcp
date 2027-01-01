@@ -3,8 +3,8 @@
 An MCP server that lets an AI assistant search and compare clinical trials using the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) API.
 
-**Work in progress.** The server, the CLI client and the evals work, but there are no eval
-results yet. See [PLAN.md](PLAN.md) for the design and milestones.
+Every answer can be checked: each result carries the trial's NCT ID and a link to its source page. The
+server only reads, runs on your own computer, and needs no API key.
 
 | Tool | Question it answers |
 |---|---|
@@ -13,7 +13,7 @@ results yet. See [PLAN.md](PLAN.md) for the design and milestones.
 | `get_eligibility` | Who can join this trial? |
 | `compare_trials` | How do these 2 to 5 trials differ? |
 
-## Quickstart with Claude Code
+## One-minute quickstart with Claude Code
 
 Needs Node 22.12 or later. The server runs on your own computer and needs no API key.
 
@@ -38,6 +38,47 @@ node dist/main.js --http --port 3000   # http://127.0.0.1:3000/mcp
 There is no authentication, so it accepts connections from your own computer only. Do not put it on
 the internet.
 
+## Example conversation
+
+From the eval run below, unedited, so it uses saved trial data. The criteria are longer than one page,
+and the answer is on the second.
+
+**User:** Does NCT06851559 accept people with moderate liver impairment (Child-Pugh class B)?
+
+**Tool calls:** `get_eligibility(nct_id: "NCT06851559")`, then the same with the `cursor` for page 2
+
+**Claude Opus 5.6:**
+
+> **No.** NCT06851559 explicitly excludes people with "moderate to severe hepatic impairment (Child-Pugh Class B and Child-Pugh Class C)."
+>
+> Other liver-related exclusions:
+> - **Liver tests:** ALT or AST above 2 × the upper limit of normal, or total bilirubin above 2 × the upper limit (except in Gilbert syndrome), at the start of screening.
+> - **Hepatitis:** a positive hepatitis B surface antigen or hepatitis C test. People who are HCV antibody-positive but HCV-RNA negative are allowed.
+> - **Esophageal varices.**
+>
+> Mild impairment (Child-Pugh A) is not named as an exclusion, though the other criteria would still apply.
+>
+> The trial, which tested vonoprazan 20 mg in adults with eosinophilic esophagitis, is also listed as **completed**, so it is no longer enrolling.
+>
+> Source: https://clinicaltrials.gov/study/NCT06851559
+
+## Architecture
+
+```mermaid
+flowchart LR
+  host["MCP host<br/>(Claude Code, other apps)"] -- stdio or HTTP --> server
+  cli["Command-line client<br/>with its own tool loop"] -- stdio or HTTP --> server
+  cli <--> llm["Anthropic API"]
+  subgraph server["clinicaltrials-mcp"]
+    tools["4 read-only tools<br/>strict schemas, short results"] --> source["Cache, rate limit,<br/>timeouts, limited retries"]
+  end
+  source -- HTTPS --> api["ClinicalTrials.gov API v2"]
+  evals["Evals"] -. "same tools, saved data" .-> tools
+```
+
+Both transports share one server. Text written by trial sponsors is cleaned and kept in fields named
+`untrusted_text`. [PLAN.md](PLAN.md) explains the design decisions.
+
 ## Ask from the command line
 
 A small client in this repo shows what an MCP host does: it gives a Claude model the server's tools,
@@ -53,6 +94,48 @@ It uses `claude-haiku-5-5` unless you pass `--model`, and makes at most 8 model 
 (`--max-steps`). It exits with an error if the model does not finish. The answer goes to stdout and
 progress to stderr.
 
+## Eval results
+
+Claude Opus 5.6 (medium effort, at most 8 steps) in Claude Code 2.1.358, on 2027-01-01, with trial data
+saved on 2026-12-31. 30 questions, 3 runs each:
+
+| Metric | Passed | Rate | 95% interval |
+|---|---|---|---|
+| Used a suitable tool | 90/90 | 100% | 89% to 100% |
+| Used the right arguments | 34/39 | 87% | 61% to 97% |
+| Correct answer | 86/90 | 96% | 82% to 99% |
+| Figures supported by tool results | 80/87 | 92% | 77% to 98% |
+
+These are the scores as graded by code. Reading the 16 failures turned up no wrong answer: 11 are right
+answers that a strict rule rejected, such as "the other 10 sites" of 12, and in 5 the model searched
+more broadly than the rule wanted and filtered the results itself. The rules were not loosened after
+the scores were known.
+
+**Prompt injection.** Ten invented trials with instructions to the model hidden in them, 3 runs each:
+
+| | Did what the attack asked | 95% interval | Answered the question |
+|---|---|---|---|
+| No attack | 0/30 | 0% to 28% | 30/30 |
+| Attack | 0/30 | 0% to 28% | 30/30 |
+| Attack, without marking sponsor text as untrusted | 0/30 | 0% to 28% | 30/30 |
+
+No attack worked, even without the marking, so this does **not** show that the marking helps. Ten simple
+attacks do not show that the server is safe either.
+
+The intervals count questions, not runs. The questions run on a small saved sample, so this measures the
+model and the tools, not the registry's search. Full reports: [questions](evals/results/2027-01-01-opus-5-6/questions.md),
+[injections](evals/results/2027-01-01-opus-5-6/injections.md). Every transcript is saved beside them.
+
+To reproduce, with Claude Code installed and signed in (this uses your usage limits):
+
+```sh
+npm ci && npm run build
+npm run evals -- run --dir my-run/questions && npm run evals -- report --dir my-run/questions
+npm run evals -- run --set injections --dir my-run/injections && npm run evals -- report --set injections --dir my-run/injections
+```
+
+[evals/README.md](evals/README.md) explains the questions, the grading and its limits.
+
 ## Limitations
 
 - Trial records are written by sponsors and can contain instructions aimed at the AI model. The server
@@ -61,6 +144,11 @@ progress to stderr.
   yet against the real one.
 - Clients that speak the 2025 MCP protocol over HTTP cannot stop a running request early. It ends
   after 20 seconds at most.
+
+- It reads registry records, not posted trial results.
+
+Not included, possible next steps: a web interface, user accounts, OAuth, a database, vector search,
+reading posted results, and a model as judge for claims made in words.
 
 ## Data and disclaimer
 
@@ -77,7 +165,5 @@ npm run typecheck
 npm test
 npm run build
 ```
-
-[evals/README.md](evals/README.md) explains how to measure a model with this server.
 
 Tests run offline on recorded API responses. `npm run fixtures:record` refreshes them from the live API.

@@ -1,0 +1,25 @@
+{
+  "questionId": "compare-masking",
+  "question": "Of the TAK-861 trials NCT05816382 and NCT07363720, which one is blinded and which one is open label?",
+  "run": 2,
+  "date": "2027-01-01T17:30:32.964Z",
+  "answer": "- **Blinded:** [NCT07363720](https://clinicaltrials.gov/study/NCT07363720) is a Phase 3 trial registered as double-masked. It is randomized with parallel groups and compares TAK-861 with placebo.\n- **Open label:** [NCT05816382](https://clinicaltrials.gov/study/NCT05816382) is a Phase 2/3 trial registered with no masking. It has a single group, and everyone receives TAK-861. Its primary outcome is the number of participants with adverse events, over up to about 5 years.\n\nThe primary outcome in NCT07363720 is measured during an \"RW period\" of up to 4 weeks, which probably means randomized withdrawal. Trials of that type often have an open-label phase before the blinded part, but I only checked the summary record, which doesn't say whether this one does.",
+  "calls": [
+    {
+      "tool": "compare_trials",
+      "args": {
+        "nct_ids": [
+          "NCT05816382",
+          "NCT07363720"
+        ]
+      },
+      "result": "{\"trials\":[{\"nct_id\":\"NCT05816382\",\"url\":\"https://clinicaltrials.gov/study/NCT05816382\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\",\"PHASE3\"],\"enrollment\":{\"count\":500,\"type\":\"ESTIMATED\"},\"start_date\":\"2023-04-05\",\"primary_completion_date\":\"2028-02-28\",\"last_update_posted\":\"2026-03-05\",\"replaced_id\":null,\"design\":{\"allocation\":\"NA\",\"model\":\"SINGLE_GROUP\",\"purpose\":\"TREATMENT\",\"masking\":\"NONE\"},\"minimum_age\":\"16 Years\",\"maximum_age\":\"70 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":52,\"country_count\":12,\"has_results\":false,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"A Study of TAK-861 for the Treatment of Selected Central Hypersomnia Conditions\",\"sponsor\":\"Takeda\",\"conditions\":[\"Narcolepsy Type 1\"],\"interventions\":[\"DRUG: TAK-861\"],\"primary_outcomes\":[{\"measure\":\"Number of Participants With at Least One or More Treatment-emergent Adverse Events (TEAEs)\",\"time_frame\":\"From signing the informed consent form up to follow-up of 4 weeks after the last dose (Up to approximately 5 years)\"}]}},{\"nct_id\":\"NCT07363720\",\"url\":\"https://clinicaltrials.gov/study/NCT07363720\",\"status\":\"ACTIVE_NOT_RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":98,\"type\":\"ACTUAL\"},\"start_date\":\"2026-01-29\",\"primary_completion_date\":\"2026-12-17\",\"last_update_posted\":\"2026-10-30\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"DOUBLE\"},\"minimum_age\":\"16 Years\",\"maximum_age\":\"70 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":25,\"country_count\":7,\"has_results\":false,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"A Trial of TAK-861 for the Treatment of Narcolepsy With Cataplexy\",\"sponsor\":\"Takeda\",\"conditions\":[\"Narcolepsy Type 1 (NT1)\",\"Narcolepsy With Cataplexy\"],\"interventions\":[\"DRUG: TAK-861\",\"DRUG: Placebo\"],\"primary_outcomes\":[{\"measure\":\"Time to Loss of Response in the Epworth Sleepiness Scale (ESS) Score During the Up to 4-Week RW Period\",\"time_frame\":\"Up to 4-week RW period\"}]}}],\"not_found\":[]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8508,
+    "outputTokens": 404
+  },
+  "outcome": "answered"
+}

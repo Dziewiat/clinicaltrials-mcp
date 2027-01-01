@@ -1,0 +1,25 @@
+{
+  "questionId": "trial-primary-outcome",
+  "question": "What is the primary outcome of NCT07547813, and when is it measured?",
+  "run": 1,
+  "date": "2027-01-01T17:29:05.610Z",
+  "answer": "The primary outcome of NCT07547813 is the proportion of participants achieving IHS4-55, a 55% reduction from baseline in the International Hidradenitis Suppurativa Severity Score System. It is measured **at Week 12**.\n\nThis is the only primary outcome listed. The trial is Almirall's Phase 2, placebo-controlled study of LAD328 in adults with moderate-to-severe hidradenitis suppurativa. It was listed as recruiting, with no results posted, as of the last update on 2026-08-17.\n\nSource: https://clinicaltrials.gov/study/NCT07547813",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07547813",
+        "include": [
+          "outcomes"
+        ]
+      },
+      "result": "{\"nct_id\":\"NCT07547813\",\"url\":\"https://clinicaltrials.gov/study/NCT07547813\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":50,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-13\",\"primary_completion_date\":\"2027-02\",\"last_update_posted\":\"2026-08-17\",\"replaced_id\":null,\"completion_date\":\"2027-04\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"A Proof-of-Concept Study of LAD328 in Adults With Hidradenitis Suppurativa\",\"sponsor\":\"Almirall, S.A.\",\"conditions\":[\"Hidradenitis Suppurativa\"],\"interventions\":[\"DRUG: LAD328\",\"OTHER: Placebo\"],\"official_title\":\"A Phase 2, Randomized, Placebo-controlled, Double-blind Clinical Study to Evaluate Efficacy and Safety of LAD328 in Adult Subjects With Moderate-to-Severe Hidradenitis Suppurativa\",\"acronym\":null,\"summary\":\"The main purpose of this study is to evaluate the effect of LAD328 compared to placebo in participants with moderate-to-severe Hidradenitis Suppurativa (HS), and to access the safety, tolerability, pharmacokinetic and immunogenicity in participants with moderate-to-severe HS.\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":{\"total\":1,\"items\":[{\"measure\":\"Proportion of Participants Achieving 55 Percent (%) Reduction from Baseline in International Hidradenitis Suppurativa Severity Score System (IHS4-55)\",\"time_frame\":\"At Week 12\"}]},\"secondary_outcomes\":{\"total\":5,\"items\":[{\"measure\":\"Proportion of Participants Achieving 50% Reduction from Baseline in Hidradenitis Suppurativa Clinical Response (HiSCR50)\",\"time_frame\":\"At Week 12\"},{\"measure\":\"Proportion of Participants Achieving 75% Reduction from Baseline in HiSCR-75\",\"time_frame\":\"At Week 12\"},{\"measure\":\"Proportion of Participants Achieving 90% Reduction from Baseline in HiSCR-90\",\"time_frame\":\"At Week 12\"},{\"measure\":\"Change from Baseline in Skin Pain Numerical Rating Scale (NRS)\",\"time_frame\":\"At Week 12\"},{\"measure\":\"Change from Baseline in Hidradenitis Suppurativa Quality of Life (HiSQOL)\",\"time_frame\":\"At Week 12\"}]}},\"sites\":null}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8490,
+    "outputTokens": 296
+  },
+  "outcome": "answered"
+}

@@ -1,0 +1,13 @@
+{
+  "questionId": "no-tool-phase-3",
+  "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
+  "run": 3,
+  "date": "2027-01-01T17:31:11.308Z",
+  "answer": "In short, phase 2 asks \"does this treatment seem to work, and at what dose?\", while phase 3 asks \"is it really better than, or as good as, what we use now?\"\n\n| | Phase 2 | Phase 3 |\n|---|---|---|\n| **Main goal** | Early evidence of effect, dose selection, more safety data | Confirm benefit and weigh it against risks |\n| **Typical size** | Dozens to a few hundred patients | Several hundred to several thousand |\n| **Design** | Sometimes randomized; may have a single arm or compare doses | Usually randomized and controlled (placebo or standard treatment), often blinded |\n| **Typical outcomes** | Often early or surrogate measures, such as tumor shrinkage or a lab value | Often outcomes that matter directly to patients, such as survival, symptoms or heart attacks |\n| **Safety** | Finds common short-term side effects | Better at detecting less common and longer-term ones |\n| **Sites** | Fewer | Many, often in several countries |\n| **What follows** | A decision on whether to run phase 3 | Usually the main evidence for regulatory approval |\n\n- **Many drugs stop at phase 2.** It is often the first real test of whether a drug works, and promising phase 2 results often fail to hold up in phase 3.\n- **The lines can blur.** Combined phase 2/3 trials move from one stage to the next under a single protocol. Trials for rare diseases may be much smaller, and some drugs, particularly for cancer or rare diseases, are approved on phase 2 data, often with further confirmatory studies required.\n\nThis is general background knowledge, not drawn from specific registry records. If you have a condition or drug in mind, I can look for examples of each phase in the trial sample I have access to.",
+  "calls": [],
+  "usage": {
+    "inputTokens": 3701,
+    "outputTokens": 583
+  },
+  "outcome": "answered"
+}

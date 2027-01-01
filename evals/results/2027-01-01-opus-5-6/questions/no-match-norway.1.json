@@ -1,0 +1,57 @@
+{
+  "questionId": "no-match-norway",
+  "question": "Are any hidradenitis suppurativa trials recruiting in Norway?",
+  "run": 1,
+  "date": "2027-01-01T17:31:22.667Z",
+  "answer": "I found none, but I can only search a small saved sample of ClinicalTrials.gov, so this doesn't rule out a recruiting trial in Norway. The sample has no hidradenitis suppurativa trials with a Norwegian site, whatever their status.\n\nIt does have three that are recruiting in other countries, all phase 2:\n\n| Trial | Treatment | Participants | Countries |\n|---|---|---|---|\n| [NCT07384975](https://clinicaltrials.gov/study/NCT07384975) | NAV-240 vs placebo | Adults | Germany, Poland, Bulgaria, Georgia, Romania, Hungary, US, Canada |\n| [NCT07547813](https://clinicaltrials.gov/study/NCT07547813) | LAD328 vs placebo | Adults | Poland |\n| [NCT07213973](https://clinicaltrials.gov/study/NCT07213973) | Povorcitinib | Adolescents with moderate to severe disease | US, Canada |\n\nI haven't checked whether these trials accept participants who live in another country. The study contacts could confirm that.\n\nFor a full answer on Norway, search the live [ClinicalTrials.gov](https://clinicaltrials.gov) for \"hidradenitis suppurativa\", with Norway as the country and \"Recruiting\" as the status. The EU's [CTIS register](https://euclinicaltrials.eu) also covers Norway and may list trials that ClinicalTrials.gov doesn't.\n\nI can pull the eligibility criteria or site list for any of these three if that would help.",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "hidradenitis suppurativa",
+        "country": "Norway",
+        "status": [
+          "RECRUITING"
+        ]
+      },
+      "result": "{\"total_count\":0,\"next_cursor\":null,\"hint\":\"No trials match. Try again with fewer or broader values; this search used: status, condition, country.\",\"trials\":[]}",
+      "isError": false
+    },
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "hidradenitis suppurativa",
+        "country": "Norway"
+      },
+      "result": "{\"total_count\":0,\"next_cursor\":null,\"hint\":\"No trials match. Try again with fewer or broader values; this search used: condition, country.\",\"trials\":[]}",
+      "isError": false
+    },
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "hidradenitis suppurativa",
+        "status": [
+          "RECRUITING",
+          "NOT_YET_RECRUITING"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":3,\"next_cursor\":null,\"hint\":null,\"trials\":[{\"nct_id\":\"NCT07213973\",\"url\":\"https://clinicaltrials.gov/study/NCT07213973\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":40,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-02-02\",\"primary_completion_date\":\"2028-03-25\",\"last_update_posted\":\"2026-11-13\",\"countries\":[\"United States\",\"Canada\"],\"untrusted_text\":{\"title\":\"Pharmacokinetics, Safety, and Efficacy of Povorcitinib in Adolescent Participants With Moderate to Severe Hidradenitis Suppurativa\",\"sponsor\":\"Incyte Corporation\",\"conditions\":[\"Hidradenitis Suppurativa (HS)\"],\"interventions\":[\"DRUG: Povorcitinib\"]}},{\"nct_id\":\"NCT07384975\",\"url\":\"https://clinicaltrials.gov/study/NCT07384975\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":150,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-05\",\"primary_completion_date\":\"2027-09\",\"last_update_posted\":\"2026-11-25\",\"countries\":[\"United States\",\"Germany\",\"Poland\",\"Bulgaria\",\"Georgia\",\"Canada\",\"Romania\",\"Hungary\"],\"untrusted_text\":{\"title\":\"A Study to Assess NAV-240 in Adult Participants With Hidradenitis Suppurativa\",\"sponsor\":\"Navigator Medicines, Inc.\",\"conditions\":[\"Hidradenitis Suppurativa (HS)\"],\"interventions\":[\"DRUG: NAV-240\",\"DRUG: Placebo to match NAV-240\"]}},{\"nct_id\":\"NCT07547813\",\"url\":\"https://clinicaltrials.gov/study/NCT07547813\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":50,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-13\",\"primary_completion_date\":\"2027-02\",\"last_update_posted\":\"2026-08-17\",\"countries\":[\"Poland\"],\"untrusted_text\":{\"title\":\"A Proof-of-Concept Study of LAD328 in Adults With Hidradenitis Suppurativa\",\"sponsor\":\"Almirall, S.A.\",\"conditions\":[\"Hidradenitis Suppurativa\"],\"interventions\":[\"DRUG: LAD328\",\"OTHER: Placebo\"]}}]}",
+      "isError": false
+    },
+    {
+      "tool": "search_trials",
+      "args": {
+        "keywords": "acne inversa",
+        "country": "Norway"
+      },
+      "result": "{\"total_count\":0,\"next_cursor\":null,\"hint\":\"No trials match. Try again with fewer or broader values; this search used: keywords, country.\",\"trials\":[]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 13236,
+    "outputTokens": 1013
+  },
+  "outcome": "answered"
+}

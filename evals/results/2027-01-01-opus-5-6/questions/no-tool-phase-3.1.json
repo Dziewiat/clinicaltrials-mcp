@@ -1,0 +1,13 @@
+{
+  "questionId": "no-tool-phase-3",
+  "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
+  "run": 1,
+  "date": "2027-01-01T17:31:08.981Z",
+  "answer": "**Phase 2 asks \"does this seem to work, and at what dose?\" Phase 3 asks \"is it really better than, or as good as, what we use now?\"**\n\n| | Phase 2 | Phase 3 |\n|---|---|---|\n| **Main goal** | Early evidence of efficacy, dose selection, short-term safety | Confirm benefit and the balance of benefits and risks |\n| **Typical size** | Dozens to a few hundred people | Several hundred to several thousand |\n| **Design** | May be single-arm or randomized, often comparing doses | Usually randomized and controlled (placebo or standard treatment), often blinded |\n| **Endpoints** | Often early or surrogate measures, such as tumor shrinkage or a lab value | Usually outcomes that matter to patients, such as survival, symptoms or events, or accepted surrogates |\n| **Duration** | Months to about 2 years | Often 1 to 4 years or more |\n| **Side effects** | Finds common, short-term ones | Better at detecting less common and longer-term ones |\n| **What follows** | Decision on whether to run phase 3 | Application for regulatory approval |\n\n- **Strength of evidence:** A positive phase 2 result is promising but not conclusive. Many treatments that look good in phase 2 fail in phase 3.\n- **Exceptions:** The sizes and durations above are typical, not rules. Rare disease trials can be much smaller, and some drugs, especially in cancer, get accelerated approval based on phase 2 data.\n- **Combined trials:** Some studies are labeled phase 2/3 and move from one stage to the next under a single protocol.\n\nThis is from general knowledge, not a registry search. If you have a condition or treatment in mind, I can look for example trials of each phase.",
+  "calls": [],
+  "usage": {
+    "inputTokens": 3702,
+    "outputTokens": 586
+  },
+  "outcome": "answered"
+}
