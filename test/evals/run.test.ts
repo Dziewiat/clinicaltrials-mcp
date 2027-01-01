@@ -30,7 +30,7 @@ async function setup(host: Host, options: Partial<RunOptions> = {}) {
 
 describe('eval runner', () => {
   it('runs a question through our tool loop and the real eval server, then grades it', async () => {
-    const tools = await connectTools(fileURLToPath(new URL('../../dist-test/evals/server.js', import.meta.url)));
+    const tools = await connectTools([fileURLToPath(new URL('../../dist-test/evals/server.js', import.meta.url))]);
     onTestFinished(() => tools.close());
     const input = { condition: 'gout', country: 'Georgia', status: ['RECRUITING'] };
     const provider = new ScriptedProvider([

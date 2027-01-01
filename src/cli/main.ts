@@ -76,7 +76,7 @@ async function main(): Promise<number> {
     stop.abort(new Error('Stopped.'));
   });
 
-  const tools = await connectTools(options.url ?? OWN_SERVER);
+  const tools = await connectTools(options.url ?? [OWN_SERVER]);
   try {
     const result = await runToolLoop({
       provider: new AnthropicProvider(options.model, options.apiKey),

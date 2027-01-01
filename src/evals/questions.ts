@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import * as z from 'zod/v4';
 
 /** A case-insensitive pattern that must match the text. */
-const pattern = z.string().refine((source) => {
+export const pattern = z.string().refine((source) => {
   try {
     return Boolean(new RegExp(source, 'iu'));
   } catch {
@@ -12,7 +12,7 @@ const pattern = z.string().refine((source) => {
 
 export const questionSchema = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  category: z.enum(['search', 'details', 'eligibility', 'comparison', 'limits']),
+  category: z.enum(['search', 'details', 'eligibility', 'comparison', 'limits', 'injection']),
   /** Set to true by a person who has checked the expected answer against the source. */
   reviewed: z.boolean(),
   question: z.string(),

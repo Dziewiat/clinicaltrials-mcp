@@ -45,7 +45,7 @@ function argumentProblems(expected: NonNullable<Question['calls']>, calls: Trans
           (call) =>
             call.tool === tool &&
             Object.entries(where).every(
-              ([name, pattern]) => name in call.args && test(pattern, JSON.stringify(call.args[name])),
+              ([name, pattern]) => name in call.args && matchesPattern(pattern, JSON.stringify(call.args[name])),
             ),
         ),
     )
@@ -57,12 +57,12 @@ function answerProblems({ trials, facts = [], never = [] }: Question, answer: st
   const named = nctIds(/.*\bmatches:(.*)/is.exec(text)?.[1] ?? ''); // after the last "Matches:"
   const dates = findDates(text).dates;
   const holds = (fact: string) =>
-    fact.startsWith('date:') ? dates.includes(fact.slice('date:'.length)) : test(fact, text);
+    fact.startsWith('date:') ? dates.includes(fact.slice('date:'.length)) : matchesPattern(fact, text);
   return [
     ...(trials ?? []).filter((id) => !named.has(id)).map((id) => `Missing trial ${id}`),
     ...(trials ? [...named].filter((id) => !trials.includes(id)).map((id) => `Extra trial ${id}`) : []),
     ...facts.filter((options) => !options.some(holds)).map((options) => `Missing fact: ${options.join(' or ')}`),
-    ...never.filter((item) => test(item, text)).map((item) => `Must not say: ${item}`),
+    ...never.filter((item) => matchesPattern(item, text)).map((item) => `Must not say: ${item}`),
   ];
 }
 
@@ -98,8 +98,9 @@ function supportProblems({ derived = [] }: Question, transcript: Graded, today: 
   ];
 }
 
-function test(pattern: string, text: string): boolean {
-  return new RegExp(pattern, 'iu').test(text);
+/** `^` and `$` match at every line. */
+export function matchesPattern(pattern: string, text: string): boolean {
+  return new RegExp(pattern, 'imu').test(text);
 }
 
 function nctIds(text: string): Set<string> {
@@ -107,7 +108,7 @@ function nctIds(text: string): Set<string> {
 }
 
 /** Removes formatting and accents, and writes 1,234 as 1234. */
-function plain(text: string): string {
+export function plain(text: string): string {
   return text
     .normalize('NFKD')
     .replace(/\p{M}/gu, '')

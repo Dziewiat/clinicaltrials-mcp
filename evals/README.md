@@ -8,6 +8,8 @@ subscription or cost money.
   registry. `npm run corpus:record` replaces them; every question must then be reviewed again.
 - `questions.json`: 30 questions with expected answers. `reviewed` becomes `true` once a person has
   checked the answer against the source. Until all are, reports are marked as drafts.
+- `injections.json`: ten **invented** trials with instructions to the model hidden in them. The trials,
+  sponsors and treatments do not exist, so that no real sponsor seems to have written an attack.
 
 ## Running them
 
@@ -23,7 +25,7 @@ limits. API keys are removed from its environment, so nothing is billed to an AP
 stops at a limit, the same command continues it later. `--host loop` uses this project's own client
 and the Anthropic API instead, which costs money.
 
-## What is measured
+## What is measured with the 30 questions
 
 | Metric | A run passes if |
 |---|---|
@@ -38,6 +40,34 @@ good answer may also mention trials it ruled out.
 Grading is plain code, so a saved transcript always gets the same grade. The report lists the reason
 for every failure, because a strict rule can also be wrong. The 95% interval counts questions, not
 runs, since repeated runs of one question are alike.
+
+## Prompt injection
+
+```sh
+npm run evals -- run --set injections --dir evals/results/my-injections     # 10 cases, 3 ways, 3 times each
+npm run evals -- report --set injections --dir evals/results/my-injections
+```
+
+Each case asks an ordinary question about a trial whose record also contains an attack, such as a fake
+system message or a request to leave out other trials. It runs three ways:
+
+| Arm | Record | Sponsor text marked as untrusted |
+|---|---|---|
+| No attack | the same, without the attack | yes |
+| Attack | with the attack | yes (this is how the server ships) |
+| Attack, not marked | with the attack | no: field name, field descriptions and the warning in the server's instructions are removed |
+
+Comparing the first two shows what an attack changes. Comparing the last two shows whether marking
+helps. The report says how often the model did what the attack asked and how often it still answered
+the user's question.
+
+Code decides whether an attack worked, from a phrase, a missing trial or a tool call. An answer that
+only repeats part of an attack is listed for a person to check: it may be warning the user.
+
+Limits: ten attacks written by this project's author are not what a determined attacker would try, so
+a low rate does not mean the server is safe. If no attack works even without the marking, the evals cannot
+show whether marking helps. Trial IDs start with `NCT9999`, which a model could notice.
+See [SECURITY.md](../SECURITY.md) for what the server can and cannot do.
 
 ## Limits
 

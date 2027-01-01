@@ -14,8 +14,8 @@ export interface ClaudeCodeOptions {
   effort: string;
   system: string;
   maxSteps: number;
-  /** Path of the Node program that serves MCP over stdio. */
-  server: string;
+  /** Path and arguments of the Node program that serves MCP over stdio. */
+  server: string[];
 }
 
 /**
@@ -27,7 +27,7 @@ export class ClaudeCodeHost implements Host {
 
   async ask(question: string): Promise<HostResult> {
     const { model, effort, system, maxSteps, server } = this.options;
-    const config = { mcpServers: { [SERVER]: { command: process.execPath, args: [server] } } };
+    const config = { mcpServers: { [SERVER]: { command: process.execPath, args: server } } };
     const args = [
       ...['--print', '--output-format', 'stream-json', '--verbose', '--no-session-persistence'],
       ...['--model', model, '--effort', effort, '--system-prompt', system, '--max-turns', String(maxSteps)],

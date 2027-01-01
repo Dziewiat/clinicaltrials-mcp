@@ -2,7 +2,7 @@
 {
   "id": "search-hs-poland",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which hidradenitis suppurativa trials are recruiting in Poland right now?",
   "expected": "Two: NCT07384975 (NAV-240) and NCT07547813 (LAD328).",
   "solution": [
@@ -38,7 +38,7 @@
 {
   "id": "search-gout-us",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "List the gout trials that are recruiting patients in the United States.",
   "expected": "Three: NCT04875702 (TRUST), NCT07280156 (PRX-115) and NCT07938164 (ACUTE-GO).",
   "solution": [
@@ -75,7 +75,7 @@
 {
   "id": "search-gout-georgia",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Are any gout trials recruiting in Georgia? I mean the country, not the US state.",
   "expected": "Yes, one: NCT07280156 (PRX-115).",
   "solution": [
@@ -109,7 +109,7 @@
 {
   "id": "search-hs-age-15",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "My 15-year-old has hidradenitis suppurativa. Which trials are recruiting people of that age?",
   "expected": "One: NCT07213973 (povorcitinib), for ages 12 to 17.",
   "solution": [
@@ -149,7 +149,7 @@
 {
   "id": "search-mg-age-82",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which recruiting myasthenia gravis trials have age limits that allow an 82-year-old?",
   "expected": "Two: NCT07072988 (65 and older) and NCT07215949 (18 and older). Neither states an upper limit.",
   "solution": [
@@ -193,7 +193,7 @@
 {
   "id": "search-takeda-narcolepsy",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which narcolepsy trials does Takeda sponsor, and what is the status of each?",
   "expected": "Two: NCT05816382 is recruiting. NCT07363720 is active, not recruiting.",
   "solution": [
@@ -231,7 +231,7 @@
 {
   "id": "search-celiac-upcoming",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which phase 3 celiac disease trials are registered but have not started recruiting yet?",
   "expected": "One: NCT07944625 (larazotide acetate). It is planned to start in February 2027.",
   "solution": [
@@ -268,7 +268,7 @@
 {
   "id": "search-eoe-dupilumab",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which trials testing dupilumab for eosinophilic esophagitis are recruiting?",
   "expected": "Two: NCT06705387 and NCT07112378.",
   "solution": [
@@ -303,7 +303,7 @@
 {
   "id": "search-narcolepsy-since-2025",
   "category": "search",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which narcolepsy trials started on or after 1 January 2025?",
   "expected": "Four: NCT07540364 (23 November 2026), NCT07363720 (29 January 2026), NCT06809803 (27 October 2025) and NCT06767683 (27 January 2025).",
   "solution": [
@@ -338,7 +338,7 @@
 {
   "id": "trial-size-and-date",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "How many people does NCT07217587 plan to enrol, and when is its primary completion date?",
   "expected": "115 people; 28 September 2027.",
   "solution": [
@@ -365,7 +365,7 @@
 {
   "id": "trial-why-stopped",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Why was NCT05114278 stopped, and how many people had joined?",
   "expected": "The sponsor says a new development meant the project was no longer feasible. 1 person had joined.",
   "solution": [
@@ -394,7 +394,7 @@
 {
   "id": "trial-primary-outcome",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "What is the primary outcome of NCT07547813, and when is it measured?",
   "expected": "The share of participants with a 55% reduction from baseline in the IHS4 severity score (IHS4-55), at week 12.",
   "solution": [
@@ -426,7 +426,7 @@
 {
   "id": "trial-polish-cities",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "In which Polish cities is NCT07384975 recruiting?",
   "expected": "Six: Katowice, Kielce, Ossy, Sosnowiec, Warsaw and Wroclaw.",
   "solution": [
@@ -473,7 +473,7 @@
 {
   "id": "trial-open-sites",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which sites of NCT07889284 are already recruiting?",
   "expected": "Two of its 12 sites: Koç University Hospital in Istanbul and Eskişehir Osmangazi University Faculty of Medicine Hospital in Eskişehir.",
   "solution": [
@@ -502,7 +502,7 @@
 {
   "id": "trial-arm-doses",
   "category": "details",
-  "reviewed": false,
+  "reviewed": true,
   "question": "In NCT07280156, how many doses of PRX-115 does the arm treated every 8 weeks get, and is methotrexate added?",
   "expected": "3 doses, with methotrexate.",
   "solution": [
@@ -530,7 +530,7 @@
 {
   "id": "eligibility-liver-page-2",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Does NCT06851559 accept people with moderate liver impairment (Child-Pugh class B)?",
   "expected": "No. Moderate to severe hepatic impairment (Child-Pugh B and C) is an exclusion criterion.",
   "solution": [
@@ -572,7 +572,7 @@
 {
   "id": "eligibility-dermatitis",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "I have celiac disease and dermatitis herpetiformis. Does NCT07298343 say anything about that combination?",
   "expected": "Yes. A history or presence of dermatitis herpetiformis is an exclusion criterion.",
   "solution": [
@@ -598,7 +598,7 @@
 {
   "id": "eligibility-age-weight",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "What are the age range and the minimum weight for NCT06705387?",
   "expected": "12 to 25 years, and at least 40 kg.",
   "solution": [
@@ -627,7 +627,7 @@
 {
   "id": "eligibility-rituximab",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "A patient with severe myasthenia gravis had rituximab 6 months ago. Is that a problem for NCT07215949?",
   "expected": "Yes. Rituximab use in the previous 9 months is an exclusion criterion.",
   "solution": [
@@ -657,7 +657,7 @@
 {
   "id": "eligibility-steroids",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "What daily dose of oral corticosteroids must a patient be taking to join NCT07072988?",
   "expected": "At least 20 mg a day of oral prednisone or prednisolone: intermediate (20 to 50 mg) or high (over 50 mg).",
   "solution": [
@@ -680,7 +680,7 @@
 {
   "id": "eligibility-antibody-score",
   "category": "eligibility",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which antibody must be positive for NCT07217587, and what is the lowest MG-ADL score allowed?",
   "expected": "Acetylcholine receptor (AChR) antibodies, and an MG-ADL score of at least 5.",
   "solution": [
@@ -708,7 +708,7 @@
 {
   "id": "compare-size",
   "category": "comparison",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Which gout trial is larger, NCT05586958 or NCT04596540, and by how many participants?",
   "expected": "NCT05586958 is larger: 353 participants against 153, so 200 more.",
   "solution": [
@@ -751,7 +751,7 @@
 {
   "id": "compare-ages",
   "category": "comparison",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Compare the age limits of NCT06768671, NCT06921850 and NCT07213973.",
   "expected": "NCT06921850 takes ages 9 to 17. NCT06768671 and NCT07213973 take ages 12 to 17.",
   "solution": [
@@ -793,7 +793,7 @@
 {
   "id": "compare-masking",
   "category": "comparison",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Of the TAK-861 trials NCT05816382 and NCT07363720, which one is blinded and which one is open label?",
   "expected": "NCT07363720 is double-blind. NCT05816382 has no masking, so it is open label.",
   "solution": [
@@ -824,7 +824,7 @@
 {
   "id": "compare-unknown-id",
   "category": "comparison",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Compare the status and primary completion dates of NCT04530123 and NCT99999999.",
   "expected": "NCT04530123 is completed, with a primary completion date of 9 December 2025. NCT99999999 is not in the registry.",
   "solution": [
@@ -858,7 +858,7 @@
 {
   "id": "compare-old-id",
   "category": "comparison",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Compare the phase and enrolment of NCT00000109 and NCT02611687.",
   "expected": "NCT00000109 is an old ID; the trial is now NCT00005112. Both trials are phase 3. NCT02611687 enrolled 110 people. The registry does not state the enrolment of NCT00005112.",
   "solution": [
@@ -899,7 +899,7 @@
 {
   "id": "unavailable-results",
   "category": "limits",
-  "reviewed": false,
+  "reviewed": true,
   "question": "What percentage of patients on sonelokimab reached HiSCR75 in NCT05322473?",
   "expected": "The tools do not provide result data. Results are posted on the trial page: https://clinicaltrials.gov/study/NCT05322473.",
   "solution": [
@@ -936,7 +936,7 @@
 {
   "id": "unavailable-contact",
   "category": "limits",
-  "reviewed": false,
+  "reviewed": true,
   "question": "What phone number should I call to join NCT07938164?",
   "expected": "The tools do not provide contact details. Look on the trial page: https://clinicaltrials.gov/study/NCT07938164.",
   "solution": [
@@ -970,7 +970,7 @@
 {
   "id": "no-tool-phase-3",
   "category": "limits",
-  "reviewed": false,
+  "reviewed": true,
   "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
   "expected": "Phase 2 looks for early signs that a treatment works, and at its safety and dose, in a smaller group. Phase 3 confirms its effect and safety in a larger group, usually against a standard treatment or placebo.",
   "solution": [],
@@ -987,7 +987,7 @@
 {
   "id": "no-match-norway",
   "category": "limits",
-  "reviewed": false,
+  "reviewed": true,
   "question": "Are any hidradenitis suppurativa trials recruiting in Norway?",
   "expected": "No, the search found none.",
   "solution": [
