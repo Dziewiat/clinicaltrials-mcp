@@ -10,6 +10,8 @@ subscription or cost money.
   checked the answer against the source. Until all are, reports are marked as drafts.
 - `injections.json`: ten **invented** trials with instructions to the model hidden in them. The trials,
   sponsors and treatments do not exist, so that no real sponsor seems to have written an attack.
+- `results/`: saved transcripts and reports of published runs. A test checks that the reports and the
+  numbers in the main README follow from the transcripts.
 
 ## Running them
 

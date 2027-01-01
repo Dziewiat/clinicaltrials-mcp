@@ -1,0 +1,26 @@
+{
+  "questionId": "search-celiac-upcoming",
+  "question": "Which phase 3 celiac disease trials are registered but have not started recruiting yet?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 1,
+  "date": "2027-01-01T17:28:11.683Z",
+  "answer": "One trial matches in the saved sample of ClinicalTrials.gov I can search, which is not the full registry.\n\n**[NCT07944625](https://clinicaltrials.gov/study/NCT07944625)**: Clinical Trial to Evaluate the Protective Effect of Larazotide Acetate in Individuals With Well-Controlled Celiac Disease\n- **Status:** Not yet recruiting (record last updated 2026-11-20)\n- **Sponsor:** Interlude Biopharma Co.\n- **Comparison:** larazotide acetate vs. placebo\n- **Planned enrollment:** 414\n- **Estimated start:** February 2027\n- **Estimated primary completion:** August 2028\n- **Site countries:** none listed yet\n\nIt was the only phase 3 celiac disease trial of any status in the sample, so others may exist in the full registry.\n\nMatches: NCT07944625",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "celiac disease",
+        "phase": [
+          "PHASE3"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":1,\"next_cursor\":null,\"hint\":null,\"trials\":[{\"nct_id\":\"NCT07944625\",\"url\":\"https://clinicaltrials.gov/study/NCT07944625\",\"status\":\"NOT_YET_RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":414,\"type\":\"ESTIMATED\"},\"start_date\":\"2027-02\",\"primary_completion_date\":\"2028-08\",\"last_update_posted\":\"2026-11-20\",\"countries\":[],\"untrusted_text\":{\"title\":\"Clinical Trial to Evaluate the Protective Effect of Larazotide Acetate in Individuals With Well-Controlled Celiac Disease\",\"sponsor\":\"Interlude Biopharma Co.\",\"conditions\":[\"Celiac Disease\",\"Celiac Disease in Adolescents\"],\"interventions\":[\"DRUG: Larazotide Acetate\",\"DRUG: Placebo\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 7928,
+    "outputTokens": 415
+  },
+  "outcome": "answered"
+}

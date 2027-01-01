@@ -1,0 +1,24 @@
+{
+  "questionId": "search-eoe-dupilumab",
+  "question": "Which trials testing dupilumab for eosinophilic esophagitis are recruiting?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 3,
+  "date": "2027-01-01T17:28:44.056Z",
+  "answer": "Two trials in this saved sample of ClinicalTrials.gov test dupilumab for eosinophilic esophagitis (EoE) and are listed as recruiting. Both are in the United States.\n\n| Trial | Focus | Phase | Sponsor | Planned enrollment | Started | Primary completion (registry date) |\n|---|---|---|---|---|---|---|\n| [NCT06705387](https://clinicaltrials.gov/study/NCT06705387) | Dupilumab vs. topical corticosteroid (fluticasone) in stenotic EoE | 2 | University of Colorado, Denver | 72 | 2024-12-23 | 2026-09 |\n| [NCT07112378](https://clinicaltrials.gov/study/NCT07112378) | Dupilumab in small children with EoE | 3 | Regeneron Pharmaceuticals | 20 | 2025-11-10 | 2028-06-19 |\n\n- **Status may be out of date:** NCT06705387 was last updated on 2025-03-14, and its listed primary completion date has passed. Check with the sponsor that it is still enrolling.\n- **Coverage:** the full registry may include other recruiting trials that aren't in this sample.\n\nMatches: NCT06705387, NCT07112378",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "eosinophilic esophagitis",
+        "intervention": "dupilumab",
+        "limit": 20
+      },
+      "result": "{\"total_count\":2,\"next_cursor\":null,\"hint\":null,\"trials\":[{\"nct_id\":\"NCT06705387\",\"url\":\"https://clinicaltrials.gov/study/NCT06705387\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":72,\"type\":\"ESTIMATED\"},\"start_date\":\"2024-12-23\",\"primary_completion_date\":\"2026-09\",\"last_update_posted\":\"2025-03-14\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"Dupilumab Versus Topical Corticosteroid Effectiveness - Comparison in the Treatment of Stenotic EoE\",\"sponsor\":\"University of Colorado, Denver\",\"conditions\":[\"Eosinophilic Esophagitis\"],\"interventions\":[\"BIOLOGICAL: Dupilumab\",\"DRUG: Fluticasone\"]}},{\"nct_id\":\"NCT07112378\",\"url\":\"https://clinicaltrials.gov/study/NCT07112378\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":20,\"type\":\"ESTIMATED\"},\"start_date\":\"2025-11-10\",\"primary_completion_date\":\"2028-06-19\",\"last_update_posted\":\"2026-09-29\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"A Study of Dupilumab in Small Children With an Allergic Condition of the Esophagus (Food Pipe): Eosinophilic Esophagitis\",\"sponsor\":\"Regeneron Pharmaceuticals\",\"conditions\":[\"Eosinophilic Esophagitis (EoE)\"],\"interventions\":[\"DRUG: dupilumab\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8205,
+    "outputTokens": 583
+  },
+  "outcome": "answered"
+}

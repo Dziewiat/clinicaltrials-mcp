@@ -1,0 +1,26 @@
+{
+  "questionId": "trial-polish-cities",
+  "question": "In which Polish cities is NCT07384975 recruiting?",
+  "run": 2,
+  "date": "2027-01-01T17:29:16.092Z",
+  "answer": "NCT07384975 is recruiting at 8 sites in 6 places in Poland:\n\n- **Katowice:** Holsamed\n- **Kielce:** Dermedic Jacek Zdybski\n- **Ossy:** Labderm Essence\n- **Sosnowiec:** Centrum Zdrowia\n- **Warsaw:** Klinika Ambroziak Dermatologia; OT CO Zdrowie\n- **Wroclaw:** Centrum Columbus; WroMedica I. Bielicka, A. Strzalkowska s.c.\n\nThis is a Phase 2a trial of NAV-240 in adults with moderate-to-severe hidradenitis suppurativa. The record was last updated on 2026-11-25, so site status may have changed since then.\n\nSource: https://clinicaltrials.gov/study/NCT07384975",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07384975",
+        "include": [
+          "sites"
+        ],
+        "site_country": "Poland"
+      },
+      "result": "{\"nct_id\":\"NCT07384975\",\"url\":\"https://clinicaltrials.gov/study/NCT07384975\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":150,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-05\",\"primary_completion_date\":\"2027-09\",\"last_update_posted\":\"2026-11-25\",\"replaced_id\":null,\"completion_date\":\"2027-10\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"A Study to Assess NAV-240 in Adult Participants With Hidradenitis Suppurativa\",\"sponsor\":\"Navigator Medicines, Inc.\",\"conditions\":[\"Hidradenitis Suppurativa (HS)\"],\"interventions\":[\"DRUG: NAV-240\",\"DRUG: Placebo to match NAV-240\"],\"official_title\":\"A Phase 2a, Multicenter, Randomized, Double-blind, Placebo-controlled Study of NAV-240 in Adult Participants With Moderate-to-Severe Hidradenitis Suppurativa\",\"acronym\":\"Mainsail\",\"summary\":\"The main objective of this study is to determine if NAV-240 works more effectively than a dummy treatment (placebo) for participants with moderate-to-severe HS. The main endpoint of this study is the percentage of participants achieving Hidradenitis Suppurativa Clinical Response (HiSCR) 75 at Week 16, meaning at least a 75% reduction in inflamed skin bumps (abscess and inflammatory nodule (AN) count) with no increase in number of abscesses or draining tunnels (channels under the skin that leak fluid or pus) compared to the baseline (start of the study).\\n\\nParticipants will:\\n\\n* Receive NAV-240 dose 1, NAV-240 dose 2 or placebo as a drip into the veins (intravenous infusion).\\n* Visit the clinic up to 9 times for checkups and tests over 22 weeks.\\n* Complete a daily diary about their skin pain.\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":{\"total\":8,\"countries\":[{\"country\":\"United States\",\"sites\":16},{\"country\":\"Germany\",\"sites\":8},{\"country\":\"Poland\",\"sites\":8},{\"country\":\"Bulgaria\",\"sites\":4},{\"country\":\"Georgia\",\"sites\":4},{\"country\":\"Canada\",\"sites\":3},{\"country\":\"Romania\",\"sites\":3},{\"country\":\"Hungary\",\"sites\":2}],\"items\":[{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Holsamed\",\"city\":\"Katowice\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Dermedic Jacek Zdybski\",\"city\":\"Kielce\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Labderm Essence\",\"city\":\"Ossy\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Centrum Zdrowia\",\"city\":\"Sosnowiec\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Klinika Ambroziak Dermatologia\",\"city\":\"Warsaw\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"OT CO Zdrowie\",\"city\":\"Warsaw\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"Centrum Columbus\",\"city\":\"Wroclaw\",\"state\":null}},{\"country\":\"Poland\",\"status\":\"RECRUITING\",\"untrusted_text\":{\"facility\":\"WroMedica I. Bielicka, A. Strzalkowska s.c\",\"city\":\"Wroclaw\",\"state\":null}}],\"next_cursor\":null}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8949,
+    "outputTokens": 399
+  },
+  "outcome": "answered"
+}

@@ -1,0 +1,22 @@
+{
+  "questionId": "eligibility-age-weight",
+  "question": "What are the age range and the minimum weight for NCT06705387?",
+  "run": 3,
+  "date": "2027-01-01T17:29:51.615Z",
+  "answer": "For [NCT06705387](https://clinicaltrials.gov/study/NCT06705387) (dupilumab versus topical corticosteroids in stenotic eosinophilic esophagitis):\n\n- **Age range:** 12 to 25 years, inclusive\n- **Minimum weight:** 40 kg (about 88 lb) at the screening visit",
+  "calls": [
+    {
+      "tool": "get_eligibility",
+      "args": {
+        "nct_id": "NCT06705387"
+      },
+      "result": "{\"nct_id\":\"NCT06705387\",\"url\":\"https://clinicaltrials.gov/study/NCT06705387\",\"replaced_id\":null,\"status\":\"RECRUITING\",\"minimum_age\":\"12 Years\",\"maximum_age\":\"25 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"note\":\"Only the study team can confirm whether a person qualifies.\",\"next_cursor\":null,\"untrusted_text\":{\"title\":\"Dupilumab Versus Topical Corticosteroid Effectiveness - Comparison in the Treatment of Stenotic EoE\",\"sex_details\":null,\"criteria\":\"Inclusion Criteria:\\n\\n* Seen at CHCO for clinical care.\\n* Age 12 - 25 years old inclusive\\n* Weight ≥40 kg at the time of screening visit\\n* Confirmed EoE as diagnosed by biopsy with eosinophils ≥15 eosinophils/hpf in at least 2 esophageal regions at screening endoscopy\\n* Report of an average of at least 2 episodes of dysphagia per week in the 4 weeks prior to screening.\\n* Evidence of fibrostenotic features at time of screening endoscopy (grade 2 or 3 esophageal rings, stricture, delayed passage of barium tablet on fluoroscopy, and/or distensibility ≤15mm)\\n\\nExclusion Criteria:\\n\\n* Esophageal dilation performed at index endoscopy\\n* Patients with stricture undergoing dilation at index endoscopy may be rescreened if they meet all other eligibility criteria.\\n* Patients with acute food impaction will not be enrolled at their therapeutic endoscopy but are eligible for enrollment subsequently if they meet all other eligibility criteria.\\n* Eligible patients on current STCs can be enrolled but need to be on stable dosing less than or equal to 440 mcg two times daily fluticasone equivalent for 3 months prior to enrollment.\\n* Patients who have received dupilumab in the past 12 months for any indication are excluded.\\n* Diet restrictions and PPI use must stay unchanged in the 8 weeks prior to index endoscopy and through the study period.\\n* Patients with a fasting morning cortisol <5 within 2 months of screening will not be enrolled. If repeat cortisol levels are normal, patients can be reconsented.\\n* Known other esophageal disease or esophageal injury (e.g. achalasia, tracheoesophageal fistula, congenital stricture, caustic injury, history of esophageal surgery), inflammatory bowel disease, liver disease, connective tissue disorder, or bleeding disorder.\\n* Patients with a known gelatin allergy will be excluded from EST collection.\"}}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8386,
+    "outputTokens": 187
+  },
+  "outcome": "answered"
+}

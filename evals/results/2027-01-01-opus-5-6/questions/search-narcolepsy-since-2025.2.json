@@ -1,0 +1,25 @@
+{
+  "questionId": "search-narcolepsy-since-2025",
+  "question": "Which narcolepsy trials started on or after 1 January 2025?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 2,
+  "date": "2027-01-01T17:28:50.003Z",
+  "answer": "Four narcolepsy trials in this saved sample of ClinicalTrials.gov started on or after 1 January 2025. The full registry may list more.\n\n| Trial | Start date | Phase | Status | Sponsor | Treatment |\n|---|---|---|---|---|---|\n| [NCT07540364](https://clinicaltrials.gov/study/NCT07540364) | 2026-11-23 | 3 | Recruiting | Suven Life Sciences | Samelisant vs placebo in narcolepsy |\n| [NCT07363720](https://clinicaltrials.gov/study/NCT07363720) | 2026-01-29 | 3 | Active, not recruiting | Takeda | TAK-861 vs placebo in narcolepsy with cataplexy (type 1) |\n| [NCT06809803](https://clinicaltrials.gov/study/NCT06809803) | 2025-10-27 | 2 | Recruiting | Stanford University | Extended-release sodium oxybate vs non-extended-release oxybates in children with type 1 |\n| [NCT06767683](https://clinicaltrials.gov/study/NCT06767683) | 2025-01-27 | 2/3 | Recruiting | Alkermes | Long-term study of ALKS 2680 in narcolepsy types 1 and 2, and idiopathic hypersomnia |\n\nMatches: NCT07540364, NCT07363720, NCT06809803, NCT06767683",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "narcolepsy",
+        "started_after": "2025-01-01",
+        "limit": 20,
+        "sort": "newest_start"
+      },
+      "result": "{\"total_count\":4,\"next_cursor\":null,\"hint\":null,\"trials\":[{\"nct_id\":\"NCT07540364\",\"url\":\"https://clinicaltrials.gov/study/NCT07540364\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":240,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-11-23\",\"primary_completion_date\":\"2027-11-19\",\"last_update_posted\":\"2026-11-30\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"A Phase 3 Study to Evaluate the Efficacy and Safety of Samelisant in Patients With Narcolepsy (AWAKE)\",\"sponsor\":\"Suven Life Sciences Limited\",\"conditions\":[\"Narcolepsy\"],\"interventions\":[\"DRUG: Samelisant\",\"DRUG: Placebo\"]}},{\"nct_id\":\"NCT07363720\",\"url\":\"https://clinicaltrials.gov/study/NCT07363720\",\"status\":\"ACTIVE_NOT_RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":98,\"type\":\"ACTUAL\"},\"start_date\":\"2026-01-29\",\"primary_completion_date\":\"2026-12-17\",\"last_update_posted\":\"2026-10-30\",\"countries\":[\"United States\",\"Spain\",\"France\",\"Germany\",\"Italy\",\"Switzerland\",\"Netherlands\"],\"untrusted_text\":{\"title\":\"A Trial of TAK-861 for the Treatment of Narcolepsy With Cataplexy\",\"sponsor\":\"Takeda\",\"conditions\":[\"Narcolepsy Type 1 (NT1)\",\"Narcolepsy With Cataplexy\"],\"interventions\":[\"DRUG: TAK-861\",\"DRUG: Placebo\"]}},{\"nct_id\":\"NCT06809803\",\"url\":\"https://clinicaltrials.gov/study/NCT06809803\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":36,\"type\":\"ESTIMATED\"},\"start_date\":\"2025-10-27\",\"primary_completion_date\":\"2028-06\",\"last_update_posted\":\"2026-12-03\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"Extended-release Sodium Oxybate in Children\",\"sponsor\":\"Stanford University\",\"conditions\":[\"Narcolepsy Type 1 (NT 1)\"],\"interventions\":[\"DRUG: Extended-release sodium oxybate\",\"DRUG: Non-extended-release oxybates\"]}},{\"nct_id\":\"NCT06767683\",\"url\":\"https://clinicaltrials.gov/study/NCT06767683\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\",\"PHASE3\"],\"enrollment\":{\"count\":786,\"type\":\"ESTIMATED\"},\"start_date\":\"2025-01-27\",\"primary_completion_date\":\"2030-06\",\"last_update_posted\":\"2026-12-18\",\"countries\":[\"United States\",\"Australia\",\"Belgium\",\"Italy\",\"Spain\",\"France\",\"Netherlands\",\"Czechia\"],\"untrusted_text\":{\"title\":\"A Long-Term Study of ALKS 2680 in Subjects With Narcolepsy and Idiopathic Hypersomnia\",\"sponsor\":\"Alkermes, Inc.\",\"conditions\":[\"Narcolepsy Type 1\",\"Narcolepsy Type 2\",\"Idiopathic Hypersomnia\"],\"interventions\":[\"DRUG: ALKS 2680, 4mg\",\"DRUG: ALKS 2680, 6mg\",\"DRUG: ALKS 2680, 8mg\",\"DRUG: ALKS 2680, 10mg\",\"DRUG: ALKS 2680, 14mg\",\"DRUG: ALKS 2680, 18mg\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8925,
+    "outputTokens": 627
+  },
+  "outcome": "answered"
+}

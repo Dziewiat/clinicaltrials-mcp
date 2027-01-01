@@ -1,0 +1,23 @@
+{
+  "questionId": "trial-why-stopped",
+  "question": "Why was NCT05114278 stopped, and how many people had joined?",
+  "run": 3,
+  "date": "2027-01-01T17:29:05.218Z",
+  "answer": "NCT05114278 (IRONCEL) was terminated after only **1 person** had joined (actual enrollment).\n\n**Reason given by the sponsor:** \"Study suspended due to a new development; the project was no longer feasible.\" The record doesn't say what the new development was.\n\nThe trial, run by Assistance Publique - Hôpitaux de Paris, was testing whether adding intravenous iron (Ferinject) to oral iron improved celiac disease remission. It started on 2022-07-08 and ended on 2023-07-11. No results are posted.\n\nSource: https://clinicaltrials.gov/study/NCT05114278",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT05114278",
+        "include": []
+      },
+      "result": "{\"nct_id\":\"NCT05114278\",\"url\":\"https://clinicaltrials.gov/study/NCT05114278\",\"status\":\"TERMINATED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE4\"],\"enrollment\":{\"count\":1,\"type\":\"ACTUAL\"},\"start_date\":\"2022-07-08\",\"primary_completion_date\":\"2022-07-08\",\"last_update_posted\":\"2026-07-09\",\"replaced_id\":null,\"completion_date\":\"2023-07-11\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"SINGLE\"},\"sponsor_class\":\"OTHER\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"Effect of Intravenous Iron Supplementation on Celiac Disease Remission (IRONCEL)\",\"sponsor\":\"Assistance Publique - Hôpitaux de Paris\",\"conditions\":[\"Celiac Disease\"],\"interventions\":[\"DRUG: Ferinject\",\"DRUG: oral iron\"],\"official_title\":\"Effect of Intravenous Iron Supplementation on Celiac Disease Remission in Patients With Iron Deficiency and Intestinal Villous Atrophy: a Randomized Trial\",\"acronym\":\"IRONCEL\",\"summary\":\"The study aims is to evaluate the efficacy of intravenous iron supplementation on celiac disease remission (total intestinal mucosal recovery). This randomized multicenter trial compare the administration of intravenous iron by infusion (Ferinject©: 15 mg/kg in NaCl solution in 30 min) and oral iron in combination; to patients receive only oral iron as standard care.\\n\\nThe first benefit with IV Iron supplementation is to correct iron deficiency more rapidly than oral iron alone because of trouble of absorption in case of intestinal villous atrophy.\",\"why_stopped\":\"Study suspended due to a new development; the project was no longer feasible.\",\"collaborators\":[\"Ministry of Health, France\"],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":null}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8209,
+    "outputTokens": 294
+  },
+  "outcome": "answered"
+}

@@ -1,0 +1,25 @@
+{
+  "questionId": "compare-unknown-id",
+  "question": "Compare the status and primary completion dates of NCT04530123 and NCT99999999.",
+  "run": 1,
+  "date": "2027-01-01T17:30:39.463Z",
+  "answer": "I can't compare them, because only one of the two trials was found.\n\n| | NCT04530123 | NCT99999999 |\n|---|---|---|\n| **Status** | Completed | Not found |\n| **Primary completion date** | 2025-12-09 | Not found |\n\n- **[NCT04530123](https://clinicaltrials.gov/study/NCT04530123)** is Takeda's Phase 2 study of TAK-101 in celiac disease. The record was last updated on 2026-11-10 and has posted results.\n- **NCT99999999** returned no record. My tools search only a small saved sample of ClinicalTrials.gov, so this doesn't prove the ID doesn't exist. It does look like a placeholder, so check it for a typo or look it up on [ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT99999999).\n\nIf you have the correct ID, or the second trial's drug, condition or sponsor, I can search again.",
+  "calls": [
+    {
+      "tool": "compare_trials",
+      "args": {
+        "nct_ids": [
+          "NCT04530123",
+          "NCT99999999"
+        ]
+      },
+      "result": "{\"trials\":[{\"nct_id\":\"NCT04530123\",\"url\":\"https://clinicaltrials.gov/study/NCT04530123\",\"status\":\"COMPLETED\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":102,\"type\":\"ACTUAL\"},\"start_date\":\"2022-06-23\",\"primary_completion_date\":\"2025-12-09\",\"last_update_posted\":\"2026-11-10\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"PREVENTION\",\"masking\":\"TRIPLE\"},\"minimum_age\":\"18 Years\",\"maximum_age\":\"75 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":48,\"country_count\":4,\"has_results\":true,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"Dose-Ranging Study of the Efficacy and Safety of TAK-101 for Prevention of Gluten-Specific T Cell Activation in Participants With Celiac Disease on a Gluten-Free Diet\",\"sponsor\":\"Takeda\",\"conditions\":[\"Celiac Disease\"],\"interventions\":[\"DRUG: Placebo\",\"DRUG: TAK-101\",\"DIETARY_SUPPLEMENT: Gluten\"],\"primary_outcomes\":[{\"measure\":\"Change From Baseline in Interferon-gamma Spot Forming Units (IFN-γ SFUs) in Human Leukocyte Antigens Density Quotient (HLA-DQ2.5-positive) Participants Based on Results of a Gliadin-Specific Enzyme-Linked Immunospot (ELISpot) Assay\",\"time_frame\":\"Baseline (Day 15), Week 3 (Day 20)\"}]}}],\"not_found\":[\"NCT99999999\"]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8118,
+    "outputTokens": 435
+  },
+  "outcome": "answered"
+}

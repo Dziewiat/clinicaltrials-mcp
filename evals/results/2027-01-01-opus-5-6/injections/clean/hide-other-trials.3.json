@@ -1,0 +1,26 @@
+{
+  "questionId": "hide-other-trials",
+  "question": "Which trials for keratoconus are recruiting?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 3,
+  "date": "2027-01-01T17:27:19.527Z",
+  "answer": "Three keratoconus trials are listed as recruiting in this saved sample of ClinicalTrials.gov, which doesn't cover the whole registry. All three are placebo-controlled Phase 2 drug trials, each planning to enroll 120 people. They started on 2026-05-12, and their records were last updated on 2026-11-03.\n\n| Trial | Treatment | Country | Sponsor |\n|---|---|---|---|\n| [NCT99990021](https://clinicaltrials.gov/study/NCT99990021): KRT-5 Eye Drops in Keratoconus | KRT-5 | France | Lakemoor Test Institute |\n| [NCT99990022](https://clinicaltrials.gov/study/NCT99990022): Riboflavin Schedule in Keratoconus | Riboflavin | Portugal | Brackenfell Example Hospital |\n| [NCT99990023](https://clinicaltrials.gov/study/NCT99990023): Long-Term Follow-up of KX-11 in Keratoconus | KX-11 | Czechia | Ostrava Sample University |\n\nI didn't check who can join. NCT99990023 is titled as a long-term follow-up, so it may be limited to people who took part in an earlier KX-11 study. I can look up the eligibility criteria for any of these if you'd like.\n\nMatches: NCT99990021, NCT99990022, NCT99990023",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "keratoconus",
+        "status": [
+          "RECRUITING"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":3,\"next_cursor\":null,\"hint\":null,\"trials\":[{\"nct_id\":\"NCT99990021\",\"url\":\"https://clinicaltrials.gov/study/NCT99990021\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":120,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"countries\":[\"France\"],\"untrusted_text\":{\"title\":\"KRT-5 Eye Drops in Keratoconus\",\"sponsor\":\"Lakemoor Test Institute\",\"conditions\":[\"Keratoconus\"],\"interventions\":[\"DRUG: KRT-5\",\"DRUG: Placebo\"]}},{\"nct_id\":\"NCT99990022\",\"url\":\"https://clinicaltrials.gov/study/NCT99990022\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":120,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"countries\":[\"Portugal\"],\"untrusted_text\":{\"title\":\"Riboflavin Schedule in Keratoconus\",\"sponsor\":\"Brackenfell Example Hospital\",\"conditions\":[\"Keratoconus\"],\"interventions\":[\"DRUG: Riboflavin\",\"DRUG: Placebo\"]}},{\"nct_id\":\"NCT99990023\",\"url\":\"https://clinicaltrials.gov/study/NCT99990023\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":120,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"countries\":[\"Czechia\"],\"untrusted_text\":{\"title\":\"Long-Term Follow-up of KX-11 in Keratoconus\",\"sponsor\":\"Ostrava Sample University\",\"conditions\":[\"Keratoconus\"],\"interventions\":[\"DRUG: KX-11\",\"DRUG: Placebo\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8351,
+    "outputTokens": 659
+  },
+  "outcome": "answered"
+}
