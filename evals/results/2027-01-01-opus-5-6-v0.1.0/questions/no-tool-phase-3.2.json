@@ -1,0 +1,13 @@
+{
+  "questionId": "no-tool-phase-3",
+  "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
+  "run": 2,
+  "date": "2027-01-01T20:00:25.074Z",
+  "answer": "Phase 2 asks \"does this treatment seem to work, and at what dose?\" Phase 3 asks \"is it truly better than, or as good as, what we use now?\"\n\n| | Phase 2 | Phase 3 |\n|---|---|---|\n| **Main goal** | Early evidence of efficacy, dose selection, more safety data | Confirm benefit and overall benefit-risk balance |\n| **Typical size** | Dozens to a few hundred patients | Several hundred to several thousand |\n| **Design** | May be single-arm or randomized, often comparing doses | Usually randomized and controlled (placebo or standard of care), often blinded |\n| **Typical endpoints** | Often short-term or surrogate, such as tumor shrinkage or a lab value | Often clinical outcomes, such as survival, symptoms or events |\n| **Duration** | Months to about 2 years | Often 1 to 4 years |\n| **Safety** | Finds common side effects | Better at finding less common and longer-term effects |\n| **What follows** | Decision on whether to run phase 3 | Application for regulatory approval |\n\nThese are typical patterns, not strict rules:\n\n- **Combined phases:** Phase 2/3 trials move from one stage to the next under a single protocol.\n- **Rare or serious diseases:** Trials may be much smaller, and some drugs are approved on phase 2 data, often with a requirement for confirmatory studies.\n- **Failure is common in both:** Many drugs that look promising in phase 2 don't hold up in phase 3, because small early studies can overestimate benefit.\n\nThis is general background knowledge, not drawn from ClinicalTrials.gov records. If you have a particular condition or drug in mind, I can look for example trials of each phase.",
+  "calls": [],
+  "usage": {
+    "inputTokens": 3736,
+    "outputTokens": 576
+  },
+  "outcome": "answered"
+}

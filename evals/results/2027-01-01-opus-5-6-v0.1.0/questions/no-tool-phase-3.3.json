@@ -1,0 +1,13 @@
+{
+  "questionId": "no-tool-phase-3",
+  "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
+  "run": 3,
+  "date": "2027-01-01T20:00:26.673Z",
+  "answer": "**Phase 2** asks whether a treatment seems to work and at what dose. **Phase 3** asks whether it works well enough, and safely enough, compared with the current standard to justify approval and routine use.\n\n| | Phase 2 | Phase 3 |\n|---|---|---|\n| **Main goal** | Early evidence of efficacy, dose selection, short-term safety | Confirm benefit and the balance of benefit and risk |\n| **Typical size** | Dozens to a few hundred patients | Several hundred to several thousand |\n| **Design** | May be single-arm or randomized, sometimes comparing several doses | Usually randomized and controlled (placebo or standard care), often blinded |\n| **Typical endpoints** | Often early or surrogate measures, such as tumor shrinkage or a lab value | Often outcomes that matter directly to patients, such as survival, symptoms or events, or validated surrogates |\n| **Sites** | Fewer | Many, often international |\n| **Safety** | Finds common side effects | Better at detecting less common and longer-term effects |\n| **What follows** | Decision on whether to run phase 3 | Application for regulatory approval |\n\n**How to read the results:** a positive phase 2 result is promising but not conclusive. Many treatments that look good in phase 2 fail in phase 3, because small studies and surrogate endpoints can overstate benefit.\n\n**Exceptions:**\n- Phase 2/3 trials combine both stages in one study.\n- Phase 2 is sometimes split into 2a (early signs of effect) and 2b (dose-finding).\n- Trials in rare diseases can be much smaller, even in phase 3.\n- Some drugs, especially for cancer or rare diseases, receive accelerated or conditional approval based on phase 2 data, usually with confirmatory trials required.\n\nThis is general background knowledge, not drawn from a ClinicalTrials.gov search. If you have a particular condition or drug in mind, I can look for phase 2 and phase 3 examples in the sample I have access to.",
+  "calls": [],
+  "usage": {
+    "inputTokens": 3737,
+    "outputTokens": 672
+  },
+  "outcome": "answered"
+}

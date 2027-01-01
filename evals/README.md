@@ -79,5 +79,5 @@ See [SECURITY.md](../SECURITY.md) for what the server can and cannot do.
 - "Supported" covers figures, not claims made in words, such as "well tolerated".
 - With 30 questions, only large differences mean anything.
 
-Trial data: courtesy of the U.S. National Library of Medicine. This copy does not reflect the most
+Trial data: [ClinicalTrials.gov](https://clinicaltrials.gov), processed there on 2026-12-29, courtesy of the U.S. National Library of Medicine. This copy does not reflect the most
 current data; see <https://clinicaltrials.gov>.

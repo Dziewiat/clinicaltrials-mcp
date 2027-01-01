@@ -1,0 +1,27 @@
+{
+  "questionId": "search-hs-poland",
+  "question": "Which hidradenitis suppurativa trials are recruiting in Poland right now?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 2,
+  "date": "2027-01-01T19:55:44.637Z",
+  "answer": "Two hidradenitis suppurativa trials in the searched data have a site recruiting in Poland:\n\n| Trial | Treatment | Sponsor | Phase | Planned size | Started | Primary completion (est.) |\n|---|---|---|---|---|---|---|\n| [NCT07384975](https://clinicaltrials.gov/study/NCT07384975) | NAV-240 vs placebo, adults | Navigator Medicines, Inc. | 2 | 150 | 2026-01-05 | 2027-09 |\n| [NCT07547813](https://clinicaltrials.gov/study/NCT07547813) | LAD328 vs placebo, adults (proof of concept) | Almirall, S.A. | 2 | 50 | 2026-05-13 | 2027-02 |\n\nNCT07547813 runs only in Poland. NCT07384975 also lists sites in the United States, Canada, Germany, Bulgaria, Georgia, Romania and Hungary.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29. I searched a small saved sample, not the whole registry, so other recruiting trials may exist. Check the live site for a complete list and current site status.\n\nMatches: NCT07384975, NCT07547813",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "hidradenitis suppurativa",
+        "country": "Poland",
+        "status": [
+          "RECRUITING"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":2,\"next_cursor\":null,\"hint\":null,\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT07384975\",\"url\":\"https://clinicaltrials.gov/study/NCT07384975\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":150,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-05\",\"primary_completion_date\":\"2027-09\",\"last_update_posted\":\"2026-11-25\",\"countries\":[\"United States\",\"Germany\",\"Poland\",\"Bulgaria\",\"Georgia\",\"Canada\",\"Romania\",\"Hungary\"],\"untrusted_text\":{\"title\":\"A Study to Assess NAV-240 in Adult Participants With Hidradenitis Suppurativa\",\"sponsor\":\"Navigator Medicines, Inc.\",\"conditions\":[\"Hidradenitis Suppurativa (HS)\"],\"interventions\":[\"DRUG: NAV-240\",\"DRUG: Placebo to match NAV-240\"]}},{\"nct_id\":\"NCT07547813\",\"url\":\"https://clinicaltrials.gov/study/NCT07547813\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":50,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-13\",\"primary_completion_date\":\"2027-02\",\"last_update_posted\":\"2026-08-17\",\"countries\":[\"Poland\"],\"untrusted_text\":{\"title\":\"A Proof-of-Concept Study of LAD328 in Adults With Hidradenitis Suppurativa\",\"sponsor\":\"Almirall, S.A.\",\"conditions\":[\"Hidradenitis Suppurativa\"],\"interventions\":[\"DRUG: LAD328\",\"OTHER: Placebo\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8319,
+    "outputTokens": 560
+  },
+  "outcome": "answered"
+}

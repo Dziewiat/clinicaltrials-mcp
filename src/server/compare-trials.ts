@@ -5,6 +5,8 @@ import type { TrialsSource } from '../ctgov/source.js';
 import { canonicalId, nctIdInput, READ_ONLY, replacedId, respond } from './tool-support.js';
 import {
   capped,
+  dataDateOf,
+  dataDateShape,
   designOf,
   designSchema,
   eligibilityOf,
@@ -22,6 +24,7 @@ import {
 const MAX_OUTCOMES = 5;
 
 const outputSchema = z.strictObject({
+  ...dataDateShape,
   trials: z.array(
     z.strictObject({
       ...summaryShape,
@@ -104,7 +107,7 @@ export function registerCompareTrials(server: McpServer, source: TrialsSource): 
             `None of these trials exist: ${notFound.join(', ')}. Check the IDs, or use search_trials to find them.`,
           );
         }
-        return { trials, not_found: notFound };
+        return { ...dataDateOf(studies), trials, not_found: notFound };
       }),
   );
 }

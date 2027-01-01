@@ -1,0 +1,13 @@
+{
+  "questionId": "no-tool-phase-3",
+  "question": "In general, what is the difference between a phase 2 and a phase 3 clinical trial?",
+  "run": 1,
+  "date": "2027-01-01T20:00:21.477Z",
+  "answer": "**Phase 2** asks whether a treatment shows signs of working and at what dose. **Phase 3** asks whether it is truly better than, or as good as, the current standard, and whether its benefits outweigh its risks.\n\n| | Phase 2 | Phase 3 |\n|---|---|---|\n| **Main goal** | Early evidence of effect, dose selection, further safety data | Confirm efficacy and safety |\n| **Typical size** | Dozens to a few hundred people | Several hundred to several thousand |\n| **Comparison group** | Sometimes; may be single-arm or compare doses | Usually randomized against placebo or standard care, often blinded |\n| **Typical endpoints** | Often short-term or surrogate, such as tumor shrinkage or a lab value | Often outcomes that matter to patients, such as survival, symptoms or events |\n| **Typical length** | Months to about 2 years | About 1 to 4 years, sometimes longer |\n| **Safety findings** | Common short-term side effects | Less common and longer-term side effects |\n| **What follows** | Decision on whether to run phase 3 | Application for regulatory approval |\n\n- **Strength of evidence:** A positive phase 2 result is promising but not conclusive. Many treatments that look good in phase 2 fail in phase 3.\n- **Blurred lines:** Combined phase 2/3 trials move from one stage to the next under a single protocol. Phase 2 is also sometimes split into 2a (early signs of effect) and 2b (dose finding).\n- **Exceptions:** Trials for rare diseases may be much smaller, and some drugs, especially in cancer, receive accelerated approval based on phase 2 data.\n\nThis is general background knowledge, not drawn from a ClinicalTrials.gov search. If you have a condition or treatment in mind, I can look for example trials in the saved sample I have access to.",
+  "calls": [],
+  "usage": {
+    "inputTokens": 3736,
+    "outputTokens": 622
+  },
+  "outcome": "answered"
+}

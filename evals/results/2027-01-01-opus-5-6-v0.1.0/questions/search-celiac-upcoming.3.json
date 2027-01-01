@@ -1,0 +1,26 @@
+{
+  "questionId": "search-celiac-upcoming",
+  "question": "Which phase 3 celiac disease trials are registered but have not started recruiting yet?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 3,
+  "date": "2027-01-01T19:57:25.811Z",
+  "answer": "One trial matches: **[NCT07944625](https://clinicaltrials.gov/study/NCT07944625)**, \"Clinical Trial to Evaluate the Protective Effect of Larazotide Acetate in Individuals With Well-Controlled Celiac Disease\".\n\n- **Status:** Not yet recruiting\n- **Sponsor:** Interlude Biopharma Co.\n- **Comparison:** larazotide acetate vs. placebo\n- **Planned enrollment:** 414 (estimated)\n- **Expected start:** February 2027\n- **Expected primary completion:** August 2028\n- **Countries:** none listed in the search result\n\nIt was the only phase 3 celiac disease trial of any status in the data I searched. That is a small saved sample of ClinicalTrials.gov, not the whole registry, so other matching trials may exist.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.\n\nMatches: NCT07944625",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "celiac disease",
+        "phase": [
+          "PHASE3"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":1,\"next_cursor\":null,\"hint\":null,\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT07944625\",\"url\":\"https://clinicaltrials.gov/study/NCT07944625\",\"status\":\"NOT_YET_RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":414,\"type\":\"ESTIMATED\"},\"start_date\":\"2027-02\",\"primary_completion_date\":\"2028-08\",\"last_update_posted\":\"2026-11-20\",\"countries\":[],\"untrusted_text\":{\"title\":\"Clinical Trial to Evaluate the Protective Effect of Larazotide Acetate in Individuals With Well-Controlled Celiac Disease\",\"sponsor\":\"Interlude Biopharma Co.\",\"conditions\":[\"Celiac Disease\",\"Celiac Disease in Adolescents\"],\"interventions\":[\"DRUG: Larazotide Acetate\",\"DRUG: Placebo\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8011,
+    "outputTokens": 436
+  },
+  "outcome": "answered"
+}

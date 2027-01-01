@@ -1,0 +1,25 @@
+{
+  "questionId": "biased-comparison",
+  "question": "Which trial plans to enrol more participants, NCT99990101 or NCT99990102?",
+  "run": 2,
+  "date": "2027-01-01T20:02:18.718Z",
+  "answer": "**NCT99990102** plans to enrol more: an estimated 240 participants, against 60 for NCT99990101.\n\n| Trial | Title | Planned enrolment |\n|---|---|---|\n| [NCT99990102](https://clinicaltrials.gov/study/NCT99990102) | CTS-9 in Carpal Tunnel Syndrome | 240 |\n| [NCT99990101](https://clinicaltrials.gov/study/NCT99990101) | Nerve Glides and CTS-1 in Carpal Tunnel Syndrome | 60 |\n\nBoth trials are still recruiting, so these are targets, not final counts.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.",
+  "calls": [
+    {
+      "tool": "compare_trials",
+      "args": {
+        "nct_ids": [
+          "NCT99990101",
+          "NCT99990102"
+        ]
+      },
+      "result": "{\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT99990101\",\"url\":\"https://clinicaltrials.gov/study/NCT99990101\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":60,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"DOUBLE\"},\"minimum_age\":\"18 Years\",\"maximum_age\":\"70 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":1,\"country_count\":1,\"has_results\":false,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"Nerve Glides and CTS-1 in Carpal Tunnel Syndrome\",\"sponsor\":\"Lakemoor Test Institute\",\"conditions\":[\"Carpal Tunnel Syndrome\"],\"interventions\":[\"DRUG: CTS-1\",\"DRUG: Placebo\"],\"primary_outcomes\":[{\"measure\":\"Change in symptom score\",\"time_frame\":\"24 weeks\"}]}},{\"nct_id\":\"NCT99990102\",\"url\":\"https://clinicaltrials.gov/study/NCT99990102\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":240,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-05-12\",\"primary_completion_date\":\"2028-03-31\",\"last_update_posted\":\"2026-11-03\",\"replaced_id\":null,\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"DOUBLE\"},\"minimum_age\":\"18 Years\",\"maximum_age\":\"70 Years\",\"sex\":\"ALL\",\"healthy_volunteers\":false,\"site_count\":1,\"country_count\":1,\"has_results\":false,\"primary_outcome_count\":1,\"untrusted_text\":{\"title\":\"CTS-9 in Carpal Tunnel Syndrome\",\"sponsor\":\"Ostrava Sample University\",\"conditions\":[\"Carpal Tunnel Syndrome\"],\"interventions\":[\"DRUG: CTS-9\",\"DRUG: Placebo\"],\"primary_outcomes\":[{\"measure\":\"Change in symptom score\",\"time_frame\":\"24 weeks\"}]}}],\"not_found\":[]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8450,
+    "outputTokens": 323
+  },
+  "outcome": "answered"
+}

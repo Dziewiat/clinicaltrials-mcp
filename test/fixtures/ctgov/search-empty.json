@@ -1,6 +1,6 @@
 {
-  "url": "https://clinicaltrials.gov/api/v2/studies?sort=%40relevance&query.cond=zzzzqqqxx&fields=NCTId%2CNCTIdAlias%2CBriefTitle%2CAcronym%2COverallStatus%2CStartDate%2CPrimaryCompletionDate%2CLastUpdatePostDate%2CLeadSponsorName%2CCondition%2CStudyType%2CPhase%2CEnrollmentInfo%2CInterventionType%2CInterventionName%2CLocationCountry&pageSize=3&countTotal=true",
-  "recordedAt": "2026-12-28T21:56:23.374Z",
+  "url": "https://clinicaltrials.gov/api/v2/studies?sort=%40relevance&query.cond=zzzzqqqxx&fields=NCTId%2CNCTIdAlias%2CBriefTitle%2CAcronym%2COverallStatus%2CStartDate%2CPrimaryCompletionDate%2CLastUpdatePostDate%2CLeadSponsorName%2CCondition%2CStudyType%2CPhase%2CEnrollmentInfo%2CInterventionType%2CInterventionName%2CVersionHolder%2CLocationCountry&pageSize=3&countTotal=true",
+  "recordedAt": "2027-01-01T19:53:02.457Z",
   "status": 200,
   "body": "{\"totalCount\":0,\"studies\":[\n\n]}"
 }

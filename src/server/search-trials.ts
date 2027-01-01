@@ -5,7 +5,7 @@ import { PHASES, SEARCH_SORTS, STUDY_STATUSES, STUDY_TYPES } from '../ctgov/quer
 import type { TrialsSource } from '../ctgov/source.js';
 import { decodeCursor, encodeCursor } from './cursor.js';
 import { cursorInput, READ_ONLY, respond } from './tool-support.js';
-import { siteCountries, summaryOf, summaryShape, summaryTextOf, summaryTextShape, UNTRUSTED } from './trial-output.js';
+import { dataDateOf, dataDateShape, siteCountries, summaryOf, summaryShape, summaryTextOf, summaryTextShape, UNTRUSTED } from './trial-output.js';
 
 const term = (description: string) => z.string().min(1).max(200).optional().describe(description);
 
@@ -41,6 +41,7 @@ const outputSchema = z.strictObject({
   total_count: z.number().int().describe('Trials matching the search, over all pages.'),
   next_cursor: z.string().nullable().describe('Pass as cursor for the next page. null on the last page.'),
   hint: z.string().nullable(),
+  ...dataDateShape,
   trials: z.array(
     z.strictObject({
       ...summaryShape,
@@ -106,6 +107,7 @@ export function registerSearchTrials(server: McpServer, source: TrialsSource): v
             total > 0
               ? null
               : `No trials match. Try again with fewer or broader values; this search used: ${used.join(', ')}.`,
+          ...dataDateOf(page.studies),
           trials: page.studies.map((study) => ({
             ...summaryOf(study),
             // Never shortened: a trial found by country must show that country.

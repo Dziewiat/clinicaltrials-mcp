@@ -1,0 +1,24 @@
+{
+  "questionId": "search-takeda-narcolepsy",
+  "question": "Which narcolepsy trials does Takeda sponsor, and what is the status of each?\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 3,
+  "date": "2027-01-01T19:57:18.457Z",
+  "answer": "I found two Takeda-sponsored narcolepsy trials, both testing the drug TAK-861 in narcolepsy type 1:\n\n| Trial | Phase | Status | Enrollment | Primary completion date |\n|---|---|---|---|---|\n| [NCT05816382](https://clinicaltrials.gov/study/NCT05816382): A Study of TAK-861 for the Treatment of Selected Central Hypersomnia Conditions | 2/3 | **Recruiting** | 500 (estimated) | 2028-02-28 |\n| [NCT07363720](https://clinicaltrials.gov/study/NCT07363720): A Trial of TAK-861 for the Treatment of Narcolepsy With Cataplexy (placebo-controlled) | 3 | **Active, not recruiting** | 98 (actual) | 2026-12-17 |\n\nNCT07363720's record was last updated on 2026-10-30, before its listed primary completion date, so its status may have changed since.\n\nI searched a small saved sample of ClinicalTrials.gov (data processed 2026-12-29), not the full registry, so Takeda may have other narcolepsy trials that don't appear here.\n\nMatches: NCT05816382, NCT07363720",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "narcolepsy",
+        "sponsor": "Takeda",
+        "limit": 20
+      },
+      "result": "{\"total_count\":2,\"next_cursor\":null,\"hint\":null,\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT05816382\",\"url\":\"https://clinicaltrials.gov/study/NCT05816382\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\",\"PHASE3\"],\"enrollment\":{\"count\":500,\"type\":\"ESTIMATED\"},\"start_date\":\"2023-04-05\",\"primary_completion_date\":\"2028-02-28\",\"last_update_posted\":\"2026-03-05\",\"countries\":[\"United States\",\"Spain\",\"Japan\",\"France\",\"Germany\",\"Italy\",\"Switzerland\",\"Netherlands\",\"Australia\",\"Finland\",\"Norway\",\"Sweden\"],\"untrusted_text\":{\"title\":\"A Study of TAK-861 for the Treatment of Selected Central Hypersomnia Conditions\",\"sponsor\":\"Takeda\",\"conditions\":[\"Narcolepsy Type 1\"],\"interventions\":[\"DRUG: TAK-861\"]}},{\"nct_id\":\"NCT07363720\",\"url\":\"https://clinicaltrials.gov/study/NCT07363720\",\"status\":\"ACTIVE_NOT_RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":98,\"type\":\"ACTUAL\"},\"start_date\":\"2026-01-29\",\"primary_completion_date\":\"2026-12-17\",\"last_update_posted\":\"2026-10-30\",\"countries\":[\"United States\",\"Spain\",\"France\",\"Germany\",\"Italy\",\"Switzerland\",\"Netherlands\"],\"untrusted_text\":{\"title\":\"A Trial of TAK-861 for the Treatment of Narcolepsy With Cataplexy\",\"sponsor\":\"Takeda\",\"conditions\":[\"Narcolepsy Type 1 (NT1)\",\"Narcolepsy With Cataplexy\"],\"interventions\":[\"DRUG: TAK-861\",\"DRUG: Placebo\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8330,
+    "outputTokens": 592
+  },
+  "outcome": "answered"
+}

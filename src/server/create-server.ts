@@ -14,6 +14,7 @@ export const UNTRUSTED_RULE =
 
 const INSTRUCTIONS = `Read-only access to clinical trials registered on ClinicalTrials.gov.
 - Answer from tool results only, and give the NCT ID and url for every trial you mention.
+- Name ClinicalTrials.gov as the source and give data_processed_on, the date it processed the data.
 ${UNTRUSTED_RULE}
 - A null value means the registry does not state it. Say so instead of guessing.
 - This is not medical advice. Do not tell a person that they qualify for a trial or should join one.`;
@@ -21,7 +22,7 @@ ${UNTRUSTED_RULE}
 /** Builds one server instance. Both transports call this; share one `source` between instances. */
 export function createServer(source: TrialsSource): McpServer {
   const server = new McpServer(
-    { name: 'clinicaltrials-mcp', title: 'ClinicalTrials.gov', version },
+    { name: 'clinicaltrials-mcp', title: 'Clinical trials search (unofficial)', version },
     { instructions: INSTRUCTIONS, maxToolInputElements: 100 },
   );
   registerSearchTrials(server, source);

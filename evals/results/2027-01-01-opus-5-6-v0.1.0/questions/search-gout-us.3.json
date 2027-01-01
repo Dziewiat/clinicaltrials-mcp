@@ -1,0 +1,27 @@
+{
+  "questionId": "search-gout-us",
+  "question": "List the gout trials that are recruiting patients in the United States.\n\nEnd your answer with one line that starts with \"Matches:\" and lists only the NCT IDs of the matching trials.",
+  "run": 3,
+  "date": "2027-01-01T19:56:25.770Z",
+  "answer": "Three gout trials in this sample are recruiting at sites in the United States:\n\n| Trial | What it studies | Phase | Sponsor | Planned enrollment | Started | Primary completion (est.) |\n|---|---|---|---|---|---|---|\n| [NCT04875702](https://clinicaltrials.gov/study/NCT04875702) | Treat-to-target serum urate vs. treat-to-avoid-symptoms | 4 | Massachusetts General Hospital | 650 | 2024-02-22 | 2028-09-01 |\n| [NCT07280156](https://clinicaltrials.gov/study/NCT07280156) (RELEASE) | Intravenous PRX-115, with and without methotrexate, vs. placebo | 2 | Protalix | 150 | 2025-12-22 | 2027-12 |\n| [NCT07938164](https://clinicaltrials.gov/study/NCT07938164) (ACUTE-GO) | Two doses (40 U and 80 U) of Purified Cortrophin Gel for acute gouty arthritis flares | 4 | ANI Pharmaceuticals | 160 | 2026-01-28 | 2027-11-30 |\n\nNCT07280156 also lists Georgia (the country) and Israel; the other two are US only.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29. I searched a small saved sample, not the whole registry, so other recruiting gout trials may exist.\n\nMatches: NCT04875702, NCT07280156, NCT07938164",
+  "calls": [
+    {
+      "tool": "search_trials",
+      "args": {
+        "condition": "gout",
+        "country": "United States",
+        "status": [
+          "RECRUITING"
+        ],
+        "limit": 20
+      },
+      "result": "{\"total_count\":3,\"next_cursor\":null,\"hint\":null,\"data_processed_on\":\"2026-12-29\",\"trials\":[{\"nct_id\":\"NCT04875702\",\"url\":\"https://clinicaltrials.gov/study/NCT04875702\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE4\"],\"enrollment\":{\"count\":650,\"type\":\"ESTIMATED\"},\"start_date\":\"2024-02-22\",\"primary_completion_date\":\"2028-09-01\",\"last_update_posted\":\"2026-11-18\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"Treat-to-Target Serum Urate Versus Treat-to-Avoid Symptoms in Gout\",\"sponsor\":\"Massachusetts General Hospital\",\"conditions\":[\"Gout\"],\"interventions\":[\"DRUG: Allopurinol\",\"DRUG: Naproxen 250 MG\",\"DRUG: Colchicine 0.6 mg\",\"DRUG: Colchicine 1.2 mg\",\"DRUG: Naproxen 500 Mg\",\"DRUG: Prednisone 40 mg\"]}},{\"nct_id\":\"NCT07280156\",\"url\":\"https://clinicaltrials.gov/study/NCT07280156\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":150,\"type\":\"ESTIMATED\"},\"start_date\":\"2025-12-22\",\"primary_completion_date\":\"2027-12\",\"last_update_posted\":\"2026-09-29\",\"countries\":[\"United States\",\"Georgia\",\"Israel\"],\"untrusted_text\":{\"title\":\"A Study to Investigate the Clinical Effect and the Safety of PRX-115 Infused Intravenously at Different Dosing Regimens, With and Without Methotrexate, Versus Placebo in Adults Gout Patients (RELEASE)\",\"sponsor\":\"Protalix\",\"conditions\":[\"Gout\"],\"interventions\":[\"BIOLOGICAL: PRX-115\",\"DRUG: Methotrexate (MTX)\",\"OTHER: PRX-115 placebo\",\"OTHER: Placebo-Methotrexate\"]}},{\"nct_id\":\"NCT07938164\",\"url\":\"https://clinicaltrials.gov/study/NCT07938164\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE4\"],\"enrollment\":{\"count\":160,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-28\",\"primary_completion_date\":\"2027-11-30\",\"last_update_posted\":\"2026-11-16\",\"countries\":[\"United States\"],\"untrusted_text\":{\"title\":\"ACUTE-GO is a Study Testing the Effectiveness and Safety of Two Doses of Purified Cortrophin Gel in Patients With Acute Gouty Arthritis Flares\",\"sponsor\":\"ANI Pharmaceuticals\",\"conditions\":[\"Acute Gouty Arthritis\"],\"interventions\":[\"DRUG: Purified Cortophin Gel, 40 U\",\"DRUG: Purified Cortophin Gel 80 U\"]}}]}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8727,
+    "outputTokens": 650
+  },
+  "outcome": "answered"
+}

@@ -1,0 +1,23 @@
+{
+  "questionId": "trial-size-and-date",
+  "question": "How many people does NCT07217587 plan to enrol, and when is its primary completion date?",
+  "run": 2,
+  "date": "2027-01-01T19:57:42.539Z",
+  "answer": "[NCT07217587](https://clinicaltrials.gov/study/NCT07217587) (EPIC) plans to enrol **115 people**, an estimated figure. Its primary completion date is **28 September 2027**, which is still in the future, so it is a projected date.\n\nThe trial is a Phase 3b comparison of nipocalimab and efgartigimod in generalized myasthenia gravis, and it is currently recruiting.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29 (record last updated 2026-11-03).",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07217587",
+        "include": []
+      },
+      "result": "{\"nct_id\":\"NCT07217587\",\"url\":\"https://clinicaltrials.gov/study/NCT07217587\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE3\"],\"enrollment\":{\"count\":115,\"type\":\"ESTIMATED\"},\"start_date\":\"2026-01-05\",\"primary_completion_date\":\"2027-09-28\",\"last_update_posted\":\"2026-11-03\",\"data_processed_on\":\"2026-12-29\",\"replaced_id\":null,\"completion_date\":\"2029-01-29\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"NONE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"Comparative Efficacy of Nipocalimab and Efgartigimod in Participants With Generalized Myasthenia Gravis\",\"sponsor\":\"Janssen Research & Development, LLC\",\"conditions\":[\"Myasthenia Gravis\"],\"interventions\":[\"DRUG: Nipocalimab\",\"DRUG: Efgartigimod\"],\"official_title\":\"Efficacy and Safety of Nipocalimab vs Efgartigimod for Patients With Generalized Myasthenia Gravis in a Randomized, Open-label, Phase 3b, Interventional Trial Including Within Class Switching From Efgartigimod to Nipocalimab\",\"acronym\":\"EPIC\",\"summary\":\"The purpose of this study is to assess how well nipocalimab works when compared to efgartigimod in participants with generalized myasthenia gravis (a condition in which body's immune system mistakenly attacks and damages the connection between nerves and muscles causing muscle weakness).\",\"why_stopped\":null,\"collaborators\":[],\"arms\":null,\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":null}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8215,
+    "outputTokens": 272
+  },
+  "outcome": "answered"
+}

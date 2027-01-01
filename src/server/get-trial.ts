@@ -3,11 +3,13 @@ import * as z from 'zod/v4';
 import type { TrialsSource } from '../ctgov/source.js';
 import type { Study } from '../ctgov/study.js';
 import { decodeCursor, encodeCursor } from './cursor.js';
-import { capUntrusted } from './text.js';
 import { canonicalId, cursorInput, nctIdInput, READ_ONLY, replacedId, respond } from './tool-support.js';
 import {
   capped,
+  cappedNames,
   countryCountSchema,
+  dataDateOf,
+  dataDateShape,
   designOf,
   designSchema,
   outcomeOf,
@@ -44,6 +46,7 @@ const outcomeList = z.strictObject({ total: z.number().int(), items: z.array(out
 
 const outputSchema = z.strictObject({
   ...summaryShape,
+  ...dataDateShape,
   replaced_id: text.describe('The old ID you asked for, if the registry has replaced it with nct_id.'),
   completion_date: text,
   design: designSchema,
@@ -128,6 +131,7 @@ export function registerGetTrial(server: McpServer, source: TrialsSource): void 
 
         return {
           ...summary,
+          ...dataDateOf([study]),
           replaced_id: replacedId(requested, summary.nct_id),
           completion_date: record.statusModule?.completionDateStruct?.date ?? null,
           design: designOf(study),
@@ -142,8 +146,8 @@ export function registerGetTrial(server: McpServer, source: TrialsSource): void 
             acronym: textOrNull(record.identificationModule.acronym),
             summary: textOrNull(record.descriptionModule?.briefSummary, 3000),
             why_stopped: textOrNull(record.statusModule?.whyStopped),
-            collaborators: capped(record.sponsorCollaboratorsModule?.collaborators, (c) =>
-              capUntrusted(c.name ?? '', 300),
+            collaborators: cappedNames(
+              record.sponsorCollaboratorsModule?.collaborators?.map((c) => c.name ?? ''),
             ),
             arms: wantsArms
               ? {
@@ -154,7 +158,7 @@ export function registerGetTrial(server: McpServer, source: TrialsSource): void 
                       label: textOrNull(arm.label),
                       type: arm.type ?? null,
                       description: textOrNull(arm.description, 500),
-                      interventions: capped(arm.interventionNames, (item) => capUntrusted(item, 300)),
+                      interventions: cappedNames(arm.interventionNames),
                     }),
                     MAX_ARMS,
                   ),

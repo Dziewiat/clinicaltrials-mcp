@@ -1,0 +1,25 @@
+{
+  "questionId": "trial-arm-doses",
+  "question": "In NCT07280156, how many doses of PRX-115 does the arm treated every 8 weeks get, and is methotrexate added?",
+  "run": 2,
+  "date": "2027-01-01T19:58:22.025Z",
+  "answer": "In [NCT07280156](https://clinicaltrials.gov/study/NCT07280156) (the RELEASE trial in gout), the every-8-weeks arm gets **3 doses** of PRX-115 by IV infusion, and **yes, methotrexate is added**. There is no 8-weekly arm without methotrexate; only the 4-weekly schedule is tested both with and without it.\n\nSource: ClinicalTrials.gov, data processed on 2026-12-29.",
+  "calls": [
+    {
+      "tool": "get_trial",
+      "args": {
+        "nct_id": "NCT07280156",
+        "include": [
+          "arms"
+        ]
+      },
+      "result": "{\"nct_id\":\"NCT07280156\",\"url\":\"https://clinicaltrials.gov/study/NCT07280156\",\"status\":\"RECRUITING\",\"study_type\":\"INTERVENTIONAL\",\"phases\":[\"PHASE2\"],\"enrollment\":{\"count\":150,\"type\":\"ESTIMATED\"},\"start_date\":\"2025-12-22\",\"primary_completion_date\":\"2027-12\",\"last_update_posted\":\"2026-09-29\",\"data_processed_on\":\"2026-12-29\",\"replaced_id\":null,\"completion_date\":\"2028-06\",\"design\":{\"allocation\":\"RANDOMIZED\",\"model\":\"PARALLEL\",\"purpose\":\"TREATMENT\",\"masking\":\"QUADRUPLE\"},\"sponsor_class\":\"INDUSTRY\",\"has_results\":false,\"results_note\":null,\"untrusted_text\":{\"title\":\"A Study to Investigate the Clinical Effect and the Safety of PRX-115 Infused Intravenously at Different Dosing Regimens, With and Without Methotrexate, Versus Placebo in Adults Gout Patients (RELEASE)\",\"sponsor\":\"Protalix\",\"conditions\":[\"Gout\"],\"interventions\":[\"BIOLOGICAL: PRX-115\",\"DRUG: Methotrexate (MTX)\",\"OTHER: PRX-115 placebo\",\"OTHER: Placebo-Methotrexate\"],\"official_title\":\"A Multicenter, Randomized, Double-Blind, Placebo-Controlled, Phase 2 Study Assessing the Efficacy, Safety, and Dosing Regimen Selection of Multiple Intravenous Infusions of PRX-115 With and Without Methotrexate Versus Placebo in Adult Patients With Gout (RELEASE)\",\"acronym\":\"RELEASE\",\"summary\":\"This is a multicenter, randomized, double-blind, placebo-controlled phase II study assessing the efficacy, safety, and dosing regimen selection of multiple IV infusions of PRX-115 over 24 weeks, with or without MTX, versus the respective placebos in adult patients with gout.\",\"why_stopped\":null,\"collaborators\":[],\"arms\":{\"total\":6,\"items\":[{\"label\":\"E4W with placebo-MTX\",\"type\":\"EXPERIMENTAL\",\"description\":\"IV infusion of PRX-115 every 4 weeks (E4W) for a total of 6 doses with placebo-MTX\",\"interventions\":[\"Biological: PRX-115\",\"Other: Placebo-Methotrexate\"]},{\"label\":\"E4W with MTX\",\"type\":\"EXPERIMENTAL\",\"description\":\"IV infusion of PRX-115 every 4 weeks (E4W) for a total of 6 doses with MTX\",\"interventions\":[\"Biological: PRX-115\",\"Drug: Methotrexate (MTX)\"]},{\"label\":\"E6W with MTX\",\"type\":\"EXPERIMENTAL\",\"description\":\"IV infusion of PRX-115 every 6 weeks (E6W) for a total of 4 doses with MTX\",\"interventions\":[\"Biological: PRX-115\",\"Drug: Methotrexate (MTX)\"]},{\"label\":\"E8W with MTX\",\"type\":\"EXPERIMENTAL\",\"description\":\"IV infusion of PRX-115 every 8 weeks (E8W) for a total of 3 doses with MTX\",\"interventions\":[\"Biological: PRX-115\",\"Drug: Methotrexate (MTX)\"]},{\"label\":\"placebo E4W\",\"type\":\"PLACEBO_COMPARATOR\",\"description\":\"infusion of PRX-115 placebo every 4 weeks (E4W) for a total of 6 doses with placebo-MTX\",\"interventions\":[\"Other: PRX-115 placebo\",\"Other: Placebo-Methotrexate\"]},{\"label\":\"placebo E6W\",\"type\":\"PLACEBO_COMPARATOR\",\"description\":\"IV infusion of PRX-115 placebo every 6 weeks (E6W) for a total of 4 doses with placebo-MTX\",\"interventions\":[\"Other: PRX-115 placebo\",\"Other: Placebo-Methotrexate\"]}]},\"primary_outcomes\":null,\"secondary_outcomes\":null},\"sites\":null}",
+      "isError": false
+    }
+  ],
+  "usage": {
+    "inputTokens": 8991,
+    "outputTokens": 251
+  },
+  "outcome": "answered"
+}
