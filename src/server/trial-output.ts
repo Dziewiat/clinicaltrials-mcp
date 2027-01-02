@@ -13,6 +13,15 @@ const nullableText = z.string().nullable();
 const count = z.number().int();
 const described = (description: string) => z.string().nullable().describe(description);
 
+export const dataDateShape = {
+  data_processed_on: described('Date ClinicalTrials.gov processed this data. Tell the user. null if unknown.'),
+};
+
+/** All records in one response come from the same version of the registry. */
+export function dataDateOf([study]: readonly Study[]) {
+  return { data_processed_on: study?.derivedSection?.miscInfoModule?.versionHolder ?? null };
+}
+
 export const summaryShape = {
   nct_id: z.string(),
   url: z.string().describe('Source page. Cite this.'),
@@ -58,7 +67,14 @@ export function textOrNull(value: string | undefined, max = MAX_NAME): string | 
   return value === undefined ? null : capUntrusted(value, max);
 }
 
-const name = (value: string) => capUntrusted(value, MAX_NAME);
+/** Cleans and shortens a list of names, saying so when it leaves some out. */
+export function cappedNames(names: readonly string[] | undefined): string[] {
+  const left = (names?.length ?? 0) - MAX_LIST;
+  return [
+    ...capped(names, (name) => capUntrusted(name, MAX_NAME)),
+    ...(left > 0 ? [`[shortened: ${String(left)} more on the source page]`] : []),
+  ];
+}
 
 export function summaryOf({ protocolSection: study }: Study) {
   const status = study.statusModule;
@@ -82,9 +98,9 @@ export function summaryTextOf({ protocolSection: study }: Study) {
   return {
     title: textOrNull(study.identificationModule.briefTitle),
     sponsor: textOrNull(study.sponsorCollaboratorsModule?.leadSponsor?.name),
-    conditions: capped(study.conditionsModule?.conditions, name),
-    interventions: capped(study.armsInterventionsModule?.interventions, (item) =>
-      name([item.type, item.name].filter(Boolean).join(': ')),
+    conditions: cappedNames(study.conditionsModule?.conditions),
+    interventions: cappedNames(
+      study.armsInterventionsModule?.interventions?.map((item) => [item.type, item.name].filter(Boolean).join(': ')),
     ),
   };
 }

@@ -152,7 +152,23 @@ reading posted results, and a model as judge for claims made in words.
 
 ## Data and disclaimer
 
-Courtesy of the U.S. National Library of Medicine. This project is not medical advice and is not endorsed by the U.S. National Library of Medicine.
+Source: [ClinicalTrials.gov](https://clinicaltrials.gov), courtesy of the U.S. National Library of
+Medicine. This project is unofficial, is not endorsed by the U.S. National Library of Medicine, and is
+not medical advice.
+
+The [terms of ClinicalTrials.gov](https://clinicaltrials.gov/about-site/terms-conditions) apply to the
+data. They ask for the date the data was processed and for a description of any changes:
+
+- **Date:** every result has `data_processed_on`, the date ClinicalTrials.gov processed the data. Results
+  are live, but the server may reuse one for up to an hour.
+- **Left out:** each tool returns only some fields of a record. Contact details are never requested.
+- **Shortened:** long texts and lists are cut. The result says so, or gives the full count or a cursor
+  for the next page.
+- **Cleaned:** invisible characters, HTML comments and Markdown escapes are removed from sponsor text.
+- **Added:** counts of sites and countries, links, and notes to the model.
+
+The saved trials in `evals/` and `test/fixtures/` are not current. The trials in `evals/injections.json`
+are invented and do not come from ClinicalTrials.gov.
 
 ## Development
 

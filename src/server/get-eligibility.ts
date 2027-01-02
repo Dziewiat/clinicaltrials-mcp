@@ -4,7 +4,7 @@ import type { TrialsSource } from '../ctgov/source.js';
 import { decodeCursor, encodeCursor } from './cursor.js';
 import { cleanUntrusted } from './text.js';
 import { canonicalId, cursorInput, nctIdInput, READ_ONLY, replacedId, respond } from './tool-support.js';
-import { eligibilityOf, eligibilityShape, summaryOf, textOrNull, UNTRUSTED } from './trial-output.js';
+import { dataDateOf, dataDateShape, eligibilityOf, eligibilityShape, summaryOf, textOrNull, UNTRUSTED } from './trial-output.js';
 
 const PAGE_CHARS = 6000;
 const text = z.string().nullable();
@@ -14,6 +14,7 @@ const outputSchema = z.strictObject({
   url: z.string().describe('Source page. Cite this.'),
   replaced_id: text.describe('The old ID you asked for, if the registry has replaced it with nct_id.'),
   status: text,
+  ...dataDateShape,
   ...eligibilityShape,
   note: z.string(),
   next_cursor: text.describe('Not null when the criteria continue. Read every page before drawing conclusions.'),
@@ -55,6 +56,7 @@ export function registerGetEligibility(server: McpServer, source: TrialsSource):
           url,
           replaced_id: replacedId(requested, current),
           status,
+          ...dataDateOf([study]),
           ...eligibilityOf(study),
           note: 'Only the study team can confirm whether a person qualifies.',
           next_cursor: end < criteria.length ? encodeCursor(request, { offset: end }) : null,
